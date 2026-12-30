@@ -1774,6 +1774,170 @@
   .mg-outline-num { font-weight: 900; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(56,189,248,.55); transition: all .4s ease; }
   .mg-card:hover .mg-outline-num, .group:hover .mg-outline-num { -webkit-text-stroke-color: #38BDF8; color: rgba(56,189,248,.12); }
 
+  /* ---------- Cinematic Redesign Helpers (Sections 6–11) ---------- */
+  /* Precision Timeline Rail Nodes (Journey 7 Stations) */
+  .mg-st-node {
+    position: relative;
+    transition: transform .35s var(--mg-ease), border-color .3s ease, background .3s ease, box-shadow .35s ease;
+  }
+  .mg-st-node .mg-st-circle {
+    background: #0b2d3b;
+    border: 2px solid rgba(255,255,255,.22);
+    color: rgba(224,242,254,.85);
+    box-shadow: 0 6px 18px -4px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.15);
+    transition: transform .35s var(--mg-ease), background .3s ease, border-color .3s ease, color .3s ease, box-shadow .35s ease;
+  }
+  .mg-st-node:hover .mg-st-circle {
+    border-color: rgba(56,189,248,.7);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .mg-st-node.is-passed .mg-st-circle {
+    background: linear-gradient(135deg, #0e7490 0%, #06B6D4 100%);
+    border-color: rgba(56,189,248,.75);
+    color: #fff;
+  }
+  .mg-st-node.is-active .mg-st-circle {
+    background: linear-gradient(135deg, #06B6D4 0%, #38BDF8 100%);
+    border-color: #fff;
+    color: #072430;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 5px rgba(56,189,248,.22), 0 0 28px rgba(6,182,212,.65), inset 0 1px 2px rgba(255,255,255,.9);
+  }
+  .mg-st-node .mg-st-meta {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    transition: background .3s ease, border-color .3s ease, transform .35s var(--mg-ease);
+  }
+  .mg-st-node:hover .mg-st-meta {
+    background: rgba(255,255,255,.09);
+    border-color: rgba(56,189,248,.35);
+  }
+  .mg-st-node.is-active .mg-st-meta {
+    background: linear-gradient(135deg, rgba(6,182,212,.22) 0%, rgba(56,189,248,.12) 100%);
+    border-color: rgba(56,189,248,.65);
+    box-shadow: 0 10px 26px -10px rgba(6,182,212,.55), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .mg-st-node.is-active .mg-st-step {
+    color: #38BDF8;
+  }
+  .mg-st-node.is-active .mg-st-name {
+    color: #fff;
+  }
+
+  /* Smart Map Sidebar Cards */
+  .mg-map-item {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    transition: background .25s ease, border-color .25s ease, transform .25s var(--mg-ease), box-shadow .25s ease;
+  }
+  .mg-map-item:hover,
+  .mg-map-item.is-selected {
+    background: linear-gradient(135deg, rgba(6,182,212,.22) 0%, rgba(255,255,255,.09) 100%);
+    border-color: rgba(56,189,248,.6);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -10px rgba(6,182,212,.4);
+  }
+
+  /* AR Camera Corner Viewfinder Brackets */
+  .mg-ar-bracket {
+    position: absolute;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-color: rgba(56,189,248,.85);
+    pointer-events: none;
+    z-index: 12;
+  }
+
+  /* Subtle dark scrollbar for desktop map rail */
+  .mg-dark-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(56,189,248,.35) transparent;
+  }
+  .mg-dark-scroll::-webkit-scrollbar { width: 5px; }
+  .mg-dark-scroll::-webkit-scrollbar-track { background: transparent; }
+  .mg-dark-scroll::-webkit-scrollbar-thumb { background: rgba(56,189,248,.32); border-radius: 9999px; }
+  .mg-dark-scroll::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,.55); }
+
+  /* Subtle surface sheen for Impact pillar cards */
+  .mg-pillar-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FCFD 100%);
+    border: 1px solid rgba(6,182,212,.2);
+    box-shadow: 0 10px 30px -12px rgba(22,78,99,.12), inset 0 1px 0 #fff;
+    transition: transform .35s var(--mg-ease), box-shadow .35s var(--mg-ease), border-color .3s ease;
+  }
+  .mg-pillar-card:hover {
+    border-color: rgba(6,182,212,.55);
+    box-shadow: 0 24px 48px -16px rgba(6,182,212,.26), 0 8px 20px -8px rgba(22,78,99,.1), inset 0 1px 0 #fff;
+  }
+
+  /* Partner gov badge cards */
+  .mg-gov-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFC 100%);
+    border: 1px solid rgba(6,182,212,.18);
+    box-shadow: 0 6px 20px -10px rgba(22,78,99,.12), inset 0 1px 0 #fff;
+    transition: transform .35s var(--mg-ease), border-color .3s ease, box-shadow .35s var(--mg-ease);
+  }
+  .mg-gov-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(6,182,212,.55);
+    box-shadow: 0 18px 36px -12px rgba(6,182,212,.25), inset 0 1px 0 #fff;
+  }
+
+  /* FAQ Category Filter Chips */
+  .mg-faq-tab {
+    background: transparent;
+    color: #164E63;
+    border: 1px solid transparent;
+    transition: all .28s var(--mg-ease);
+  }
+  .mg-faq-tab:hover:not(.is-active) {
+    background: rgba(224,242,254,.75);
+    color: #0e3b4d;
+  }
+  .mg-faq-tab .mg-faq-count {
+    background: rgba(6,182,212,.14);
+    color: #0891B2;
+  }
+  .mg-faq-tab.is-active {
+    background: linear-gradient(135deg, #164E63 0%, #0e3b4d 55%, #06B6D4 125%);
+    color: #fff;
+    border-color: rgba(255,255,255,.35);
+    box-shadow: 0 8px 22px -6px rgba(22,78,99,.45);
+  }
+  .mg-faq-tab.is-active .mg-faq-count {
+    background: rgba(255,255,255,.22);
+    color: #fff;
+  }
+
+  /* Subtle Ken Burns effect for AR / Journey image changes */
+  @keyframes mgSoftZoom {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.06); }
+  }
+  .mg-img-live { animation: mgSoftZoom 16s ease-in-out infinite alternate; }
+
+  /* Subtle edge fade for mobile horizontal scroll rails */
+  .mg-edge-fade-dark {
+    mask-image: linear-gradient(to left, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to left, #000 90%, transparent 100%);
+  }
+  @media (min-width: 1024px) {
+    .mg-edge-fade-dark { mask-image: none; -webkit-mask-image: none; }
+  }
+
+  /* Hide scroll-trap conflict on small screens for map */
+  .leaflet-popup-content-wrapper {
+    border-radius: 1rem !important;
+    box-shadow: 0 14px 36px -8px rgba(7,36,48,.28) !important;
+    border: 1px solid rgba(6,182,212,.25) !important;
+  }
+  .leaflet-popup-tip {
+    box-shadow: none !important;
+  }
+
   /* ---------- Expanding gallery panels ---------- */
   @media (min-width: 1024px) {
     .mg-gallery { display: flex; gap: 1.1rem; height: 30rem; }
