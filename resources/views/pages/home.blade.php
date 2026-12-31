@@ -304,10 +304,17 @@
         </div>
     </div>
 
-    <!-- Organic Smooth Wave Separator (Flows cleanly into #F8FCFD without cuts or disconnected areas) -->
-    <div class="relative w-full overflow-hidden leading-none z-10 -mt-1 pointer-events-none">
-        <svg viewBox="0 0 1440 96" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-10 sm:h-14 lg:h-20 text-[#F8FCFD] fill-current block">
-            <path d="M0,32 C240,75 480,95 720,64 C960,32 1200,45 1440,55 L1440,96 L0,96 Z"></path>
+    <!-- Multi-Layered Sweeping Coastal Wave Separator (Flows seamlessly into warm sand #F7F1E6) -->
+    <div class="relative w-full overflow-hidden leading-none z-10 -mt-2 pointer-events-none select-none">
+        <svg viewBox="0 0 1440 160" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="w-full h-16 sm:h-24 lg:h-32 block">
+            <!-- Back Translucent Aqua Crest -->
+            <path d="M0,58 C180,122 360,18 580,68 C820,122 1040,26 1260,72 C1340,88 1400,78 1440,66 L1440,160 L0,160 Z" fill="#4FC3D4" fill-opacity="0.22"></path>
+            <!-- Mid Soft Mist Wave -->
+            <path d="M0,84 C220,34 420,138 690,82 C940,30 1160,126 1440,78 L1440,160 L0,160 Z" fill="#EEF6F6" fill-opacity="0.38"></path>
+            <!-- Subtle Gold Shoreline Glint -->
+            <path d="M0,104 C260,148 520,56 800,106 C1060,152 1260,82 1440,104" stroke="#D9A757" stroke-opacity="0.4" stroke-width="2" fill="none"></path>
+            <!-- Foreground Warm Sand Base (Seamless blend into #F7F1E6) -->
+            <path d="M0,106 C260,150 520,58 800,108 C1060,154 1260,84 1440,106 L1440,160 L0,160 Z" fill="#F7F1E6"></path>
         </svg>
     </div>
 
@@ -324,68 +331,106 @@
         ['icon' => 'fa-star',         'num' => '4.88', 'dec' => 2, 'suffix' => '',  'text' => '4.88', 'label' => 'تقييم الزوار العام'],
     ];
 @endphp
-<section class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 sm:-mt-14 mb-16 sm:mb-24">
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6" data-stagger="0.1">
-        @foreach($statCards as $s)
-            <div class="mg-card mg-reveal mg-reveal-scale group p-5 sm:p-7 text-center bg-white/90 backdrop-blur-xl" data-tilt-max="9">
-                <div class="mg-icon-tile mg-pop mx-auto mb-4"><i class="fa-solid {{ $s['icon'] }}"></i></div>
-                <div class="mg-stat-num">
-                    <span data-counter="{{ $s['num'] }}" data-decimals="{{ $s['dec'] }}" data-suffix="{{ $s['suffix'] }}">{{ $s['text'] }}</span>@if($s['num'] === '4.88')<span class="text-[.55em] mr-1">★</span>@endif
+<section class="relative z-20 doc-surface-sand pt-0 pb-2 px-4 md:px-6 lg:px-8">
+    <div class="max-w-[1280px] mx-auto -mt-10 sm:-mt-12">
+        <div class="doc-stat-dock grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x lg:divide-x-reverse divide-white/10 overflow-hidden" data-stagger="0.08">
+            @foreach($statCards as $s)
+                <div class="doc-reveal flex items-center justify-center gap-3.5 px-4 sm:px-6 py-5 sm:py-6 text-right">
+                    <span class="w-11 h-11 rounded-full bg-[var(--color-aqua)]/15 border border-[var(--color-aqua)]/35 text-[var(--color-aqua)] flex items-center justify-center text-base shrink-0">
+                        <i class="fa-solid {{ $s['icon'] }}" aria-hidden="true"></i>
+                    </span>
+                    <div class="min-w-0">
+                        <div class="font-mono font-bold text-xl sm:text-2xl text-[var(--color-mist)] leading-tight flex items-center gap-1">
+                            <span data-counter="{{ $s['num'] }}" data-decimals="{{ $s['dec'] }}" data-suffix="{{ $s['suffix'] }}">{{ $s['text'] }}</span>@if($s['num'] === '4.88')<i class="fa-solid fa-star text-xs text-[var(--color-gold)]" aria-hidden="true"></i>@endif
+                        </div>
+                        <div class="text-xs sm:text-sm text-[var(--doc-ink-light-muted)] font-semibold truncate">{{ $s['label'] }}</div>
+                    </div>
                 </div>
-                <div class="mt-2 text-xs sm:text-sm font-bold text-[#164E63]/80">{{ $s['label'] }}</div>
-            </div>
-        @endforeach
+            @endforeach
+        </div>
     </div>
 </section>
 
 {{-- ===================================================================
-     2. CATEGORIES · expanding arch gallery (desktop) + snap carousel (mobile)
+     1. CATEGORIES · expanding documentary panels on warm sand (Islands active)
      =================================================================== --}}
 @php
     $cats = [
-        ['slug' => 'coastal-beaches',          'name' => 'الساحل',          'sub' => 'شواطئ ومياه صافية',        'title' => 'الساحل',            'text' => 'رمال ذهبية وبحر هادئ ونزهات بحرية ساحرة على مدار العام.',               'img' => '/images/coastal_beach.jpg'],
-        ['slug' => 'sea-and-islands',          'name' => 'الجزر',           'sub' => 'أرخبيل فرسان البكر',        'title' => 'الجزر',             'text' => 'أكثر من 80 جزيرة بكر بشعب مرجانية نادرة ومحميات غزلان طبيعية.',          'img' => '/images/farasan_islands.jpg'],
-        ['slug' => 'mountains-and-viewpoints', 'name' => 'الجبال',          'sub' => 'قمم ومطلات ضبابية',        'title' => 'الجبال والمطلات',   'text' => 'فيفا والداير وهروب.. قمم خضراء تلامس السحاب بأجواء معتدلة صيفاً.',       'img' => '/images/al_dharb_viewpoint.jpg'],
-        ['slug' => 'adventures-and-valleys',   'name' => 'الأودية',         'sub' => 'طبيعة ومجاري مائية',       'title' => 'الأودية والمغامرات', 'text' => 'وادي لجب وشلالات وادي بيش وشقوق صخرية أسطورية للمغامرين.',            'img' => '/images/wadi_lajab.jpg'],
-        ['slug' => 'coffee-and-farms',         'name' => 'البن',            'sub' => 'إرث البن الخولاني',        'title' => 'المدرجات والبن',    'text' => 'تذوق أندر أنواع القهوة السعودية في مزارع الأجداد التاريخية.',            'img' => '/images/coffee_terraces.jpg'],
-        ['slug' => 'heritage-and-forts',       'name' => 'التراث',          'sub' => 'موروث أصيل وقرى حجرية',    'title' => 'التراث والقرى',     'text' => 'قلاع تاريخية وقرى معمارية فريدة تروي تاريخ أقدم حضارات الجزيرة.',        'img' => '/images/heritage_village.jpg'],
+        ['slug' => 'coastal-beaches',          'name' => 'الساحل',  'sub' => 'شواطئ ومياه صافية',     'title' => 'الساحل',            'text' => 'رمال ذهبية وبحر هادئ ونزهات بحرية ساحرة على مدار العام.',          'img' => '/images/coastal_beach_hd.jpg', 'icon' => 'fa-sun'],
+        ['slug' => 'sea-and-islands',          'name' => 'الجزر',   'sub' => 'أرخبيل فرسان البكر',     'title' => 'الجزر',             'text' => 'أكثر من 80 جزيرة بكر بشعب مرجانية نادرة ومحميات غزلان طبيعية.',     'img' => '/images/farasan_paradise_hd.jpg', 'icon' => 'fa-anchor'],
+        ['slug' => 'mountains-and-viewpoints', 'name' => 'الجبال',  'sub' => 'قمم ومطلات ضبابية',     'title' => 'الجبال والمطلات',   'text' => 'فيفا والداير وهروب.. قمم خضراء تلامس السحاب بأجواء معتدلة صيفاً.',  'img' => '/images/al_dharb_viewpoint.jpg', 'icon' => 'fa-mountain'],
+        ['slug' => 'adventures-and-valleys',   'name' => 'الأودية', 'sub' => 'طبيعة ومجاري مائية',    'title' => 'الأودية والمغامرات', 'text' => 'وادي لجب وشلالات وادي بيش وشقوق صخرية أسطورية للمغامرين.',       'img' => '/images/wadi_lajab_hd.jpg', 'icon' => 'fa-compass'],
+        ['slug' => 'coffee-and-farms',         'name' => 'البن',    'sub' => 'إرث البن الخولاني',     'title' => 'المدرجات والبن',    'text' => 'تذوق أندر أنواع القهوة السعودية في مزارع الأجداد التاريخية.',       'img' => '/images/coffee_terraces_hd.jpg', 'icon' => 'fa-mug-hot'],
+        ['slug' => 'heritage-and-forts',       'name' => 'التراث',  'sub' => 'موروث أصيل وقرى حجرية', 'title' => 'التراث والقرى',     'text' => 'قلاع تاريخية وقرى معمارية فريدة تروي تاريخ أقدم حضارات الجزيرة.',   'img' => '/images/heritage_village_hd.jpg', 'icon' => 'fa-landmark'],
     ];
 @endphp
-<section class="mg-section mg-bg-white">
-    <div class="mg-orb mg-orb-cyan w-96 h-96 -top-32 -right-24" data-speed="0.08"></div>
-    <div class="mg-orb mg-orb-sky w-80 h-80 bottom-0 -left-20" data-speed="0.06"></div>
-    <div class="mg-wrap">
-        <x-mg.section-head eyebrow="تضاريس وطبيعة جازان الخلابة" icon="fa-mountain-sun" title="تنوّع استثنائي في مكان واحد"
-            text="الساحل والجزر والجبال والأودية والمدرجات الزراعية والتراث، وهو ما يجعل فكرة المسارات السياحية مناسبة لطبيعة المنطقة." />
+<section id="categoriesSection" class="doc-section doc-surface-sand">
+    <div class="doc-container">
+        <div class="doc-reveal flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-10 sm:mb-14 text-right">
+            <div class="max-w-xl">
+                <span class="doc-badge mb-4"><span class="doc-badge-dot" aria-hidden="true"></span><span>تضاريس وطبيعة جازان الخلابة</span></span>
+                <h2 class="doc-heading max-w-md">تنوّع استثنائي في مكان واحد</h2>
+            </div>
+            <p class="doc-subtitle ms-0 lg:max-w-md">الساحل والجزر والجبال والأودية والمدرجات الزراعية والتراث، وهو ما يجعل فكرة المسارات السياحية مناسبة لطبيعة المنطقة.</p>
+        </div>
 
-        {{-- Desktop: expanding arch panels --}}
-        <div class="mg-gallery hidden lg:flex mg-reveal">
+        {{-- Desktop: tall expanding image panels (index 1 "الجزر" active like mockup) --}}
+        <div class="doc-cat-gallery hidden lg:flex doc-reveal" role="tablist" aria-label="تضاريس جازان">
             @foreach($cats as $i => $c)
-                <a href="{{ route('destinations.index', ['category' => $c['slug']]) }}" class="mg-panel group {{ $i === 0 ? 'is-active' : '' }}" aria-label="{{ $c['title'] }}">
-                    <img src="{{ $c['img'] }}" alt="{{ $c['name'] }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#072430]/95 via-[#164E63]/35 to-transparent"></div>
-                    <div class="mg-collapsed absolute inset-x-0 bottom-8 flex justify-center">
-                        <span class="[writing-mode:vertical-rl] rotate-180 text-white font-black text-xl tracking-wide drop-shadow">{{ $c['name'] }}</span>
+                <a href="{{ route('destinations.index', ['category' => $c['slug']]) }}"
+                   class="doc-cat-panel doc-media group {{ $i === 1 ? 'is-active' : '' }}"
+                   data-cat-panel="{{ $i }}"
+                   aria-label="{{ $c['title'] }}">
+                    <img src="{{ $c['img'] }}" alt="{{ $c['title'] }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="doc-scrim"></div>
+
+                    {{-- Subtle top icon medallion (centered when collapsed, top-right with 16px padding when expanded) --}}
+                    <span class="doc-cat-icon absolute w-10 h-10 rounded-full bg-[var(--color-night)]/45 border border-white/30 text-[var(--color-mist)] flex items-center justify-center text-sm z-10 shadow-md transition-all duration-300" aria-hidden="true">
+                        <i class="fa-solid {{ $c['icon'] }}"></i>
+                    </span>
+
+                    {{-- Collapsed state: readable vertical label + small number --}}
+                    <div class="doc-cat-collapsed absolute inset-x-0 bottom-7 flex flex-col items-center gap-3 z-10 px-2">
+                        <span class="[writing-mode:vertical-rl] rotate-180 text-[var(--color-mist)] font-bold text-xl leading-none">{{ $c['name'] }}</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                        <span class="font-mono text-xs font-bold text-[var(--color-mist)]/80">0{{ $i + 1 }}</span>
                     </div>
-                    <div class="mg-expanded absolute inset-x-0 bottom-0 p-7 text-right">
-                        <span class="mg-badge mg-badge-cyan">{{ $c['sub'] }}</span>
-                        <h3 class="mt-3 text-2xl font-black text-white">{{ $c['title'] }}</h3>
-                        <p class="mt-2 text-sm text-sky-100/85 leading-relaxed max-w-sm">{{ $c['text'] }}</p>
-                        <span class="mt-4 inline-flex items-center gap-2 text-[#38BDF8] font-bold text-sm">استكشف الوجهات <i class="fa-solid fa-arrow-left"></i></span>
+
+                    {{-- Active expanded state: title, description, gold CTA --}}
+                    <div class="doc-cat-expanded absolute inset-x-0 bottom-0 p-8 z-10 text-right">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-night)]/75 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-aqua)] mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>{{ $c['sub'] }}</span>
+                        </span>
+                        <h3 class="text-3xl font-bold text-[var(--color-mist)] font-heading leading-tight">{{ $c['title'] }}</h3>
+                        <p class="mt-2.5 text-base text-[var(--doc-ink-light-muted)] leading-[1.7] max-w-md">{{ $c['text'] }}</p>
+                        <span class="doc-btn-gold mt-5 !py-2.5 !px-6 !text-sm !min-h-[44px]">
+                            <span>استكشف الوجهات</span>
+                            <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                        </span>
                     </div>
                 </a>
             @endforeach
         </div>
 
-        {{-- Mobile: snap carousel --}}
-        <div class="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-4 -mx-4 px-4">
+        {{-- Mobile & Tablet: swipeable snap cards --}}
+        <div class="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 -mx-4 px-4">
             @foreach($cats as $c)
-                <a href="{{ route('destinations.index', ['category' => $c['slug']]) }}" class="group relative snap-center shrink-0 w-64 h-80 rounded-t-[5rem] rounded-b-3xl overflow-hidden shadow-xl shadow-[#164E63]/25">
-                    <img src="{{ $c['img'] }}" alt="{{ $c['name'] }}" loading="lazy" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#072430]/95 via-[#164E63]/30 to-transparent"></div>
-                    <div class="absolute inset-x-0 bottom-0 p-5 text-right">
-                        <span class="mg-badge mg-badge-cyan">{{ $c['sub'] }}</span>
-                        <h3 class="mt-2 text-xl font-black text-white">{{ $c['title'] }}</h3>
+                <a href="{{ route('destinations.index', ['category' => $c['slug']]) }}"
+                   class="doc-media snap-start shrink-0 w-[82vw] max-w-[300px] h-[390px] rounded-[24px] block relative shadow-[var(--doc-shadow-card)]">
+                    <img src="{{ $c['img'] }}" alt="{{ $c['title'] }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="doc-scrim"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-6 z-10 text-right">
+                        <span class="inline-flex items-center gap-2 text-sm font-bold text-[var(--color-aqua)] mb-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>{{ $c['sub'] }}</span>
+                        </span>
+                        <h3 class="text-2xl font-bold text-[var(--color-mist)] font-heading leading-tight">{{ $c['title'] }}</h3>
+                        <p class="mt-2 text-base text-[var(--doc-ink-light-muted)] leading-relaxed line-clamp-2">{{ $c['text'] }}</p>
+                        <span class="doc-btn-gold mt-4 !py-2 !px-5 !text-sm !min-h-[44px]">
+                            <span>استكشف الوجهات</span>
+                            <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                        </span>
                     </div>
                 </a>
             @endforeach
@@ -394,118 +439,240 @@
 </section>
 
 {{-- ===================================================================
-     3. VALUE PROPS · staggered 3D stepping-stone cards
+     2. VALUE PROPS · dark misty-mountain backdrop + 01-05 journey line
      =================================================================== --}}
 @php
     $values = [
-        ['n' => '01', 'icon' => 'fa-calendar-check',    'title' => 'سهولة التخطيط',          'text' => 'جدول زمني متكامل وواضح يوفر وقت وجهد المسافر ويمنع التشتت بين المواقع.'],
-        ['n' => '02', 'icon' => 'fa-bullseye',          'title' => 'دقة في الاختيار',        'text' => 'معلومات موثوقة ومحدثة لكل موقع ومسار، مع تفاصيل الأوقات والخدمات المتوفرة.'],
-        ['n' => '03', 'icon' => 'fa-handshake-angle',   'title' => 'تجارب أصلية وتفاعلية',   'text' => 'مرشدون محليون، مزارع بن خولاني، ورحلات بحرية فريدة يقودها أهالي جازان.'],
-        ['n' => '04', 'icon' => 'fa-location-crosshairs','title' => 'اكتشاف محطات جديدة',    'text' => 'تنبيهات ذكية للمواقع والخدمات القريبة على مسار رحلتك دون تفويت أي متعة.'],
-        ['n' => '05', 'icon' => 'fa-shield-heart',      'title' => 'سياحة آمنة',             'text' => 'توجيهات وإرشادات وتنبيهات الطقس وتوافر التغطية ومعلومات السلامة أولاً بأول.'],
+        ['n' => '01', 'icon' => 'fa-calendar-check',     'title' => 'سهولة التخطيط',        'text' => 'جدول زمني متكامل وواضح يوفر وقت وجهد المسافر ويمنع التشتت بين المواقع.'],
+        ['n' => '02', 'icon' => 'fa-bullseye',           'title' => 'دقة في الاختيار',      'text' => 'معلومات موثوقة ومحدثة لكل موقع ومسار، مع تفاصيل الأوقات والخدمات المتوفرة.'],
+        ['n' => '03', 'icon' => 'fa-handshake-angle',    'title' => 'تجارب أصلية وتفاعلية', 'text' => 'مرشدون محليون، مزارع بن خولاني، ورحلات بحرية فريدة يقودها أهالي جازان.'],
+        ['n' => '04', 'icon' => 'fa-location-crosshairs','title' => 'اكتشاف محطات جديدة',  'text' => 'تنبيهات ذكية للمواقع والخدمات القريبة على مسار رحلتك دون تفويت أي متعة.'],
+        ['n' => '05', 'icon' => 'fa-shield-heart',       'title' => 'سياحة آمنة',           'text' => 'توجيهات وإرشادات وتنبيهات الطقس وتوافر التغطية ومعلومات السلامة أولاً بأول.'],
     ];
 @endphp
-<section class="mg-section mg-bg-light mg-grid-pattern">
-    <div class="mg-orb mg-orb-cyan w-[28rem] h-[28rem] -top-40 left-1/3" data-speed="0.1"></div>
-    <div class="mg-orb mg-orb-deep w-80 h-80 bottom-0 right-0" data-speed="0.07"></div>
-    <div class="mg-wrap">
-        <x-mg.section-head eyebrow="منصة رقمية موحدة وشاملة" icon="fa-layer-group" title="مَطَلّ يجمع كل ما تحتاجه في رحلة واحدة"
-            text="بدل أن تبحث في مصادر متفرقة، يقدم لك مَطَلّ حلولاً متكاملة لتخطيط وتجربة لا تُنسى في كافة أرجاء جازان." />
+<section id="valuesSection" class="doc-section doc-scenic-section">
+    <img src="/images/mountain_viewpoints_hd.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="doc-scenic-bg opacity-35">
+    <div class="doc-scenic-scrim"></div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-5 items-start mg-perspective" data-stagger="0.12">
-            @foreach($values as $v)
-                <div class="mg-card mg-reveal group p-7 pt-9 lg:even:mt-12 overflow-hidden">
-                    <span class="mg-outline-num absolute top-3 left-5 text-6xl">{{ $v['n'] }}</span>
-                    <div class="mg-icon-tile mg-pop mb-5"><i class="fa-solid {{ $v['icon'] }}"></i></div>
-                    <h3 class="text-lg font-black text-[#164E63] mb-2">{{ $v['title'] }}</h3>
-                    <p class="text-sm leading-relaxed text-[#183746]/75">{{ $v['text'] }}</p>
-                    <div class="absolute bottom-0 inset-x-0 h-1 bg-gradient-to-r from-[#164E63] via-[#06B6D4] to-[#38BDF8] scale-x-0 group-hover:scale-x-100 origin-right transition-transform duration-500"></div>
-                </div>
-            @endforeach
+    <div class="doc-container">
+        <div class="doc-reveal text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+            <span class="doc-badge mb-4"><span class="doc-badge-dot" aria-hidden="true"></span><span>منصة رقمية موحدة وشاملة</span></span>
+            <h2 class="doc-heading !text-[var(--color-mist)]">مَطَلّ يجمع كل ما تحتاجه في رحلة واحدة</h2>
+            <p class="doc-subtitle mx-auto mt-4 !text-[var(--doc-ink-light-muted)]">بدل أن تبحث في مصادر متفرقة، يقدم لك مَطَلّ حلولاً متكاملة لتخطيط وتجربة لا تُنسى في كافة أرجاء جازان.</p>
+        </div>
+
+        <div class="relative">
+            {{-- Desktop horizontal connecting line --}}
+            <div class="hidden lg:block absolute top-[26px] inset-x-[10%] h-[1.5px] pointer-events-none"
+                 style="background: linear-gradient(270deg, transparent 0%, var(--color-aqua) 20%, var(--color-gold) 50%, var(--color-aqua) 80%, transparent 100%); opacity: 0.65;"
+                 aria-hidden="true"></div>
+
+            {{-- Mobile vertical timeline line --}}
+            <div class="lg:hidden absolute top-6 bottom-6 right-[25px] w-[2px] pointer-events-none"
+                 style="background: linear-gradient(180deg, var(--color-gold) 0%, var(--color-aqua) 100%); opacity: 0.45;"
+                 aria-hidden="true"></div>
+
+            <ol class="relative grid grid-cols-1 lg:grid-cols-5 gap-5 items-stretch" data-stagger="0.08">
+                @foreach($values as $v)
+                    <li class="doc-reveal group flex lg:flex-col items-start lg:items-center gap-4 lg:gap-0 text-right lg:text-center">
+                        {{-- Circular Icon Node on the line --}}
+                        <div class="relative z-10 w-[52px] h-[52px] rounded-full bg-[var(--color-night)] border border-[var(--color-aqua)]/55 text-[var(--color-aqua)] flex items-center justify-center text-base shrink-0 lg:mb-6 shadow-lg">
+                            <i class="fa-solid {{ $v['icon'] }}" aria-hidden="true"></i>
+                        </div>
+
+                        {{-- Dark frosted card --}}
+                        <div class="doc-card-glass w-full p-5 sm:p-6 grow flex flex-col">
+                            <span class="font-mono text-sm font-bold text-[var(--color-gold)] mb-1.5">{{ $v['n'] }}</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-[var(--color-mist)] font-heading leading-snug mb-2">{{ $v['title'] }}</h3>
+                            <p class="text-base text-[var(--doc-ink-light-muted)] leading-[1.7]">{{ $v['text'] }}</p>
+                        </div>
+                    </li>
+                @endforeach
+            </ol>
         </div>
     </div>
 </section>
 
 {{-- ===================================================================
-     4. FEATURED ROUTES · cinematic glass cards
+     3. MERGED ROUTES · 2 top + 3 middle + 1 golden sunset panorama
      =================================================================== --}}
 @php
-    $featured = [
-        ['slug' => 'mountains-viewpoints-route', 'img' => '/images/al_dharb_viewpoint.jpg', 'badge' => 'المسار الأيقوني', 'meta' => '3 أيام · 4 محطات',   'rate' => '4.88', 'title' => 'مسار الجبال والمطلات',      'text' => 'استكشف قمم فيفا والداير والريث، وانغمس في أجواء الضباب والمدرجات الزراعية وإطلالات ساحرة فوق السحاب.',        'level' => 'صعوبة المسار: متوسط'],
-        ['slug' => 'wadi-lajab-adventure-route', 'img' => '/images/wadi_lajab.jpg',          'badge' => 'مغامرة طبيعية', 'meta' => 'يوم واحد · 3 محطات', 'rate' => '4.90', 'title' => 'مسار المغامرات · وادي لجب',  'text' => 'عش تجربة السير والمشي المائي بين شقوق الصخور الشاهقة، الشلالات المتدفقة، والمياه العذبة في قلب الريث.',       'level' => 'صعوبة المسار: متوسط - متقدم'],
-        ['slug' => 'farasan-marine-route',       'img' => '/images/farasan_islands.jpg',     'badge' => 'البحر والجزر',  'meta' => 'يومان · 5 محطات',   'rate' => '4.92', 'title' => 'المسار البحري وجزر فرسان',  'text' => 'إبحار بالعبارات واليخوت، غوص بين الشعب المرجانية الفيروزية، وزيارة قرية القصار وغابات المانجروف الساحرة.',   'level' => 'صعوبة المسار: سهل ومناسب للعائلات'],
+    $routeModels = (isset($allRoutes) && $allRoutes->count() >= 6) ? $allRoutes->values() : collect();
+    $fallbackRoutes = [
+        ['slug' => 'mountains-viewpoints-route', 'img' => '/images/al_dharb_viewpoint.jpg',   'badge' => '01', 'category' => 'الجبال والمطلات', 'title' => 'مسار الجبال والمطلات',      'text' => 'استكشف قمم فيفا والداير والريث، وانغمس في أجواء الضباب والمدرجات الزراعية وإطلالات ساحرة فوق السحاب.',      'duration' => '3 أيام',   'stops' => 7, 'difficulty' => 'متوسط', 'rating' => '4.88'],
+        ['slug' => 'saudi-coffee-route',         'img' => '/images/coffee_terraces_hd.jpg',   'badge' => '02', 'category' => 'البن السعودي',    'title' => 'مسار البن السعودي الخولاني', 'text' => 'مزارع البن في جبال الداير، حصاد الحبوب، وتجربة تحميص القهوة الأصلية.',                                      'duration' => 'يوم واحد', 'stops' => 6, 'difficulty' => 'سهل',   'rating' => '4.95'],
+        ['slug' => 'wadi-lajab-adventure-route', 'img' => '/images/wadi_lajab_hd.jpg',        'badge' => '03', 'category' => 'المغامرات',       'title' => 'مسار المغامرات · وادي لجب',  'text' => 'عش تجربة السير والمشي المائي بين شقوق الصخور الشاهقة، الشلالات المتدفقة، والمياه العذبة في قلب الريث.',     'duration' => 'يوم واحد', 'stops' => 5, 'difficulty' => 'صعب',   'rating' => '4.92'],
+        ['slug' => 'farasan-marine-route',       'img' => '/images/farasan_paradise_hd.jpg',  'badge' => '04', 'category' => 'البحري',          'title' => 'المسار البحري وجزر فرسان',   'text' => 'إبحار بالعبارات واليخوت، غوص بين الشعب المرجانية الفيروزية، وزيارة قرية القصار وغابات المانجروف الساحرة.',   'duration' => 'يومان',    'stops' => 6, 'difficulty' => 'سهل',   'rating' => '4.90'],
+        ['slug' => 'heritage-and-culture-route', 'img' => '/images/heritage_village_hd.jpg',  'badge' => '05', 'category' => 'التراثي',         'title' => 'المسار التراثي والثقافي',    'text' => 'القرية التراثية، القلاع التاريخية، ومهرجانات الفنون الشعبية.',                                                'duration' => 'يوم واحد', 'stops' => 5, 'difficulty' => 'متوسط', 'rating' => '4.80'],
+        ['slug' => 'family-entertainment-route', 'img' => '/images/footer_sunset_coast.jpg',  'badge' => '06', 'category' => 'العائلي',         'title' => 'المسار العائلي الترفيهي',    'text' => 'كورنيش جازان والواجهات البحرية وأنشطة تناسب جميع أفراد الأسرة.',                                             'duration' => null,       'stops' => null, 'difficulty' => null,  'rating' => null],
     ];
+
+    $unifiedRoutes = $routeModels->isNotEmpty()
+        ? $routeModels->take(6)->map(fn ($r) => [
+            'slug'       => $r->slug,
+            'img'        => $r->slug === 'family-entertainment-route' ? '/images/footer_sunset_coast.jpg' : ($r->image ?: '/images/al_dharb_viewpoint.jpg'),
+            'badge'      => $r->badge,
+            'category'   => $r->category,
+            'title'      => $r->title,
+            'text'       => $r->description,
+            'duration'   => $r->duration_text,
+            'stops'      => is_array($r->stops) && count($r->stops) ? count($r->stops) : null,
+            'difficulty' => $r->difficulty,
+            'rating'     => $r->rating ? number_format((float) $r->rating, 2) : null,
+        ])->values()->all()
+        : $fallbackRoutes;
+
+    $featuredRoute = $unifiedRoutes[0];
+    $secondRoute = $unifiedRoutes[1] ?? null;
+    $middleRoutes = array_slice($unifiedRoutes, 2, 3);
+    $sunsetRoute = $unifiedRoutes[5] ?? null;
 @endphp
-<section class="mg-section mg-bg-dark mg-grid-pattern">
-    <div class="mg-orb mg-orb-cyan w-[30rem] h-[30rem] -top-32 right-0" data-speed="0.1"></div>
-    <div class="mg-orb mg-orb-sky w-96 h-96 bottom-0 -left-20" data-speed="0.08"></div>
-    <div class="mg-wrap">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 sm:mb-16">
-            <x-mg.section-head class="!mb-0" align="right" eyebrow="تجارب متكاملة صممت لك" icon="fa-route" title="اكتشف المسارات"
-                text="رحلات سياحية متسلسلة تأخذك في قلب الطبيعة وثقافة جازان الأصيلة." />
-            <a href="{{ route('routes.index') }}" class="mg-btn-ghost shrink-0 mg-reveal"><span>عرض جميع المسارات</span><i class="fa-solid fa-arrow-left"></i></a>
-        </div>
+<section id="routesSection" class="doc-section doc-surface-dark border-t border-[var(--doc-border-dark)]/40">
+    <div class="doc-container">
+        <x-mg.section-head
+            align="right"
+            badge="تجارب متكاملة صممت لك"
+            icon="fa-route"
+            title="اكتشف المسارات الستة"
+            subtitle="رحلات سياحية متسلسلة تأخذك في قلب الطبيعة وثقافة جازان الأصيلة — اختر مسارك وانطلق."
+            :href="route('routes.index')"
+            linkLabel="عرض جميع المسارات" />
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mg-perspective" data-stagger="0.15">
-            @foreach($featured as $f)
-                <article class="mg-card mg-card-glass mg-reveal group flex flex-col overflow-hidden">
-                    <div class="mg-photo mg-photo-tint h-64 rounded-t-[1.75rem] rounded-b-none">
-                        <img src="{{ $f['img'] }}" alt="{{ $f['title'] }}" loading="lazy">
-                        <span class="mg-badge mg-badge-cyan absolute top-4 right-4 z-10">{{ $f['badge'] }}</span>
-                        <div class="absolute bottom-4 inset-x-4 z-10 flex items-center justify-between">
-                            <span class="mg-badge"><i class="fa-regular fa-clock"></i> {{ $f['meta'] }}</span>
-                            <span class="mg-badge"><i class="fa-solid fa-star"></i> {{ $f['rate'] }}</span>
-                        </div>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow text-right">
-                        <h3 class="text-xl font-black text-white mb-3">{{ $f['title'] }}</h3>
-                        <p class="text-sm text-sky-100/80 leading-relaxed mb-6 flex-grow">{{ $f['text'] }}</p>
-                        <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/15">
-                            <span class="text-xs text-sky-200/80 font-semibold">{{ $f['level'] }}</span>
-                            <a href="{{ route('routes.show', $f['slug']) }}" class="inline-flex items-center gap-2 text-[#38BDF8] hover:text-white font-bold text-sm transition shrink-0">
-                                <span>تفاصيل المسار</span><i class="fa-solid fa-arrow-left transition group-hover:-translate-x-1.5"></i>
-                            </a>
-                        </div>
-                    </div>
-                </article>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-{{-- ===================================================================
-     5. SIX ROUTES · asymmetric bento mosaic
-     =================================================================== --}}
-@php
-    $bento = [
-        ['slug' => 'mountains-viewpoints-route', 'img' => '/images/al_dharb_viewpoint.jpg', 'tag' => '01 · المسار الأيقوني', 'title' => 'مسار الجبال والمطلات',      'text' => 'قمم فيفا، مطلات الداير، ومطل الريث البانورامي فوق السحاب.',               'rate' => '4.88', 'span' => 'lg:col-span-7'],
-        ['slug' => 'saudi-coffee-route',         'img' => '/images/coffee_terraces.jpg',    'tag' => '02 · إرث أصيل',        'title' => 'مسار البن السعودي الخولاني', 'text' => 'مزارع البن في جبال الداير، حصاد الحبوب، وتجربة تحميص القهوة الأصلية.',  'rate' => '4.95', 'span' => 'lg:col-span-5'],
-        ['slug' => 'heritage-and-culture-route', 'img' => '/images/heritage_village.jpg',   'tag' => '03 · تاريخ وتراث',     'title' => 'المسار التراثي والثقافي',    'text' => 'القرية التراثية، القلاع التاريخية، ومهرجانات الفنون الشعبية.',           'rate' => null,   'span' => 'lg:col-span-5'],
-        ['slug' => 'farasan-marine-route',       'img' => '/images/farasan_islands.jpg',    'tag' => '04 · سحر الجزر',       'title' => 'المسار البحري وجزر فرسان',   'text' => 'رحلات الغوص، شواطئ فرسان البكر، ومحميات الحياة الفطرية.',                'rate' => null,   'span' => 'lg:col-span-7'],
-        ['slug' => 'wadi-lajab-adventure-route', 'img' => '/images/wadi_lajab.jpg',         'tag' => '05 · تشويق ومياه',     'title' => 'مسار المغامرات · وادي لجب',  'text' => 'شقوق صخرية شاهقة وشلالات مائية وتحديات المسير الجبلي.',                  'rate' => null,   'span' => 'lg:col-span-6'],
-        ['slug' => 'family-entertainment-route', 'img' => '/images/scenic_beach.jpg',       'tag' => '06 · للعائلة',         'title' => 'المسار العائلي الترفيهي',    'text' => 'كورنيش جازان والواجهات البحرية وأنشطة تناسب جميع أفراد الأسرة.',         'rate' => null,   'span' => 'lg:col-span-6'],
-    ];
-@endphp
-<section class="mg-section mg-bg-white">
-    <div class="mg-orb mg-orb-cyan w-96 h-96 top-20 -left-24" data-speed="0.08"></div>
-    <div class="mg-wrap">
-        <x-mg.section-head eyebrow="تنوع الخيارات لتناسب جميع الأذواق" icon="fa-table-cells-large" title="ستة مسارات لكل مسافر"
-            text="سواء كنت تبحث عن المغامرة، الاستجمام الساحلي، الثقافة، أو مذاق القهوة الخولانية، صممنا لك مساراً يليق بك." />
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mg-perspective" data-stagger="0.1">
-            @foreach($bento as $b)
-                <a href="{{ route('routes.show', $b['slug']) }}" class="mg-card mg-reveal group {{ $b['span'] }} min-h-[18rem] sm:min-h-[22rem] overflow-hidden block">
-                    <div class="mg-photo mg-photo-tint absolute inset-0 rounded-[1.75rem]">
-                        <img src="{{ $b['img'] }}" alt="{{ $b['title'] }}" loading="lazy">
-                    </div>
-                    <span class="mg-badge mg-badge-cyan absolute top-5 right-5 z-10">{{ $b['tag'] }}</span>
-                    @if($b['rate'])
-                        <span class="mg-badge absolute top-5 left-5 z-10"><i class="fa-solid fa-star"></i> {{ $b['rate'] }}</span>
+        {{-- Top Row: Featured (7 cols) + Second (5 cols) --}}
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <a href="{{ route('routes.show', $featuredRoute['slug']) }}"
+               class="doc-media doc-reveal lg:col-span-7 group rounded-[24px] min-h-[360px] lg:min-h-[420px] block relative border border-[var(--doc-border-dark)] shadow-[var(--doc-shadow-card-dark)]">
+                <img src="{{ $featuredRoute['img'] }}" alt="{{ $featuredRoute['title'] }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                <div class="doc-scrim"></div>
+                <div class="absolute top-6 inset-x-6 flex items-center justify-between gap-2 z-10">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-mist)]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                        <span>{{ $featuredRoute['badge'] }}</span>
+                    </span>
+                    @if($featuredRoute['rating'])
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-mist)]">
+                            <i class="fa-solid fa-star text-xs text-[var(--color-gold)]" aria-hidden="true"></i>
+                            <span>{{ $featuredRoute['rating'] }}</span>
+                        </span>
                     @endif
-                    <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-right z-10">
-                        <h3 class="text-xl sm:text-2xl font-black text-white mb-2">{{ $b['title'] }}</h3>
-                        <p class="text-sm text-sky-100/85 leading-relaxed max-w-md mb-4">{{ $b['text'] }}</p>
-                        <span class="inline-flex items-center gap-2 text-[#38BDF8] font-bold text-sm">استكشف المسار ومحطاته <i class="fa-solid fa-arrow-left transition group-hover:-translate-x-2"></i></span>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8 z-10 text-right">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-[var(--color-mist)] font-heading leading-tight">{{ $featuredRoute['title'] }}</h3>
+                    <p class="mt-2.5 text-base text-[var(--doc-ink-light-muted)] leading-[1.7] max-w-xl line-clamp-2">{{ $featuredRoute['text'] }}</p>
+                    <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-bold text-[var(--color-mist)]">
+                        @if($featuredRoute['duration'])<span class="inline-flex items-center gap-1.5"><i class="fa-regular fa-clock text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $featuredRoute['duration'] }}</span>@endif
+                        @if($featuredRoute['stops'])<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $featuredRoute['stops'] }} محطات</span>@endif
+                        @if($featuredRoute['difficulty'])<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-signal text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $featuredRoute['difficulty'] }}</span>@endif
+                    </div>
+                </div>
+            </a>
+
+            @if($secondRoute)
+                <a href="{{ route('routes.show', $secondRoute['slug']) }}"
+                   class="doc-media doc-reveal hidden lg:block lg:col-span-5 group rounded-[24px] min-h-[420px] relative border border-[var(--doc-border-dark)] shadow-[var(--doc-shadow-card-dark)]">
+                    <img src="{{ $secondRoute['img'] }}" alt="{{ $secondRoute['title'] }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="doc-scrim"></div>
+                    <div class="absolute top-6 inset-x-6 flex items-center justify-between gap-2 z-10">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-mist)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>{{ $secondRoute['badge'] }}</span>
+                        </span>
+                        @if($secondRoute['rating'])
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-mist)]">
+                                <i class="fa-solid fa-star text-xs text-[var(--color-gold)]" aria-hidden="true"></i>
+                                <span>{{ $secondRoute['rating'] }}</span>
+                            </span>
+                        @endif
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-7 z-10 text-right">
+                        <h3 class="text-2xl font-bold text-[var(--color-mist)] font-heading leading-snug">{{ $secondRoute['title'] }}</h3>
+                        <p class="mt-2 text-base text-[var(--doc-ink-light-muted)] leading-relaxed line-clamp-2">{{ $secondRoute['text'] }}</p>
+                        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm font-bold text-[var(--color-mist)]">
+                            @if($secondRoute['duration'])<span class="inline-flex items-center gap-1.5"><i class="fa-regular fa-clock text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $secondRoute['duration'] }}</span>@endif
+                            @if($secondRoute['stops'])<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $secondRoute['stops'] }} محطات</span>@endif
+                        </div>
+                    </div>
+                </a>
+            @endif
+        </div>
+
+        {{-- Middle Row: 3 equal scenic route cards (Desktop) --}}
+        <div class="hidden lg:grid lg:grid-cols-3 gap-5 mt-5" data-stagger="0.08">
+            @foreach($middleRoutes as $mr)
+                <a href="{{ route('routes.show', $mr['slug']) }}"
+                   class="doc-media doc-reveal group rounded-[24px] min-h-[300px] relative border border-[var(--doc-border-dark)] shadow-[var(--doc-shadow-card-dark)]">
+                    <img src="{{ $mr['img'] }}" alt="{{ $mr['title'] }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="doc-scrim"></div>
+                    <div class="absolute top-6 inset-x-6 flex items-center justify-between gap-2 z-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-mist)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>{{ $mr['badge'] }}</span>
+                        </span>
+                        @if($mr['rating'])
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--color-night)]/82 text-sm font-bold text-[var(--color-mist)]">
+                                <i class="fa-solid fa-star text-xs text-[var(--color-gold)]" aria-hidden="true"></i>
+                                <span>{{ $mr['rating'] }}</span>
+                            </span>
+                        @endif
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-6 z-10 text-right">
+                        <h3 class="text-xl font-bold text-[var(--color-mist)] font-heading leading-snug">{{ $mr['title'] }}</h3>
+                        <p class="mt-1.5 text-base text-[var(--doc-ink-light-muted)] leading-relaxed line-clamp-2">{{ $mr['text'] }}</p>
+                        <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-bold text-[var(--color-mist)]">
+                            @if($mr['duration'])<span class="inline-flex items-center gap-1.5"><i class="fa-regular fa-clock text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $mr['duration'] }}</span>@endif
+                            @if($mr['stops'])<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $mr['stops'] }} محطات</span>@endif
+                            @if($mr['difficulty'])<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-signal text-[var(--color-aqua)]" aria-hidden="true"></i>{{ $mr['difficulty'] }}</span>@endif
+                        </div>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+
+        {{-- Bottom Row: Panoramic Golden Sunset Banner for Route #6 (Desktop) --}}
+        @if($sunsetRoute)
+            <a href="{{ route('routes.show', $sunsetRoute['slug']) }}"
+               class="doc-media doc-reveal hidden lg:block mt-5 group rounded-[24px] min-h-[280px] relative border border-[var(--doc-border-dark)] shadow-[var(--doc-shadow-card-dark)]">
+                <img src="{{ $sunsetRoute['img'] }}" alt="{{ $sunsetRoute['title'] }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover object-center">
+                <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(90deg, rgba(6,32,43,0.92) 0%, rgba(6,32,43,0.55) 55%, rgba(6,32,43,0.18) 100%);"></div>
+                <div class="relative z-10 h-full min-h-[280px] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+                    <div class="text-right max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-mist)] mb-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>{{ $sunsetRoute['badge'] }} · {{ $sunsetRoute['category'] ?? 'للعائلة' }}</span>
+                        </span>
+                        <h3 class="text-3xl font-bold text-[var(--color-mist)] font-heading leading-tight">{{ $sunsetRoute['title'] }}</h3>
+                        <p class="mt-2 text-base text-[var(--doc-ink-light-muted)] leading-[1.7]">{{ $sunsetRoute['text'] }}</p>
+                    </div>
+                    <span class="doc-btn-gold shrink-0">
+                        <span>استكشف المسار</span>
+                        <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                    </span>
+                </div>
+            </a>
+        @endif
+
+        {{-- Mobile / Tablet: swipeable snap cards for the other 5 routes --}}
+        <div class="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar mt-5 pb-2 -mx-4 px-4">
+            @foreach(array_slice($unifiedRoutes, 1) as $br)
+                <a href="{{ route('routes.show', $br['slug']) }}"
+                   class="doc-media snap-start shrink-0 w-[84vw] max-w-[320px] h-[360px] rounded-[24px] block relative shadow-[var(--doc-shadow-card-dark)] border border-[var(--doc-border-dark)]">
+                    <img src="{{ $br['img'] }}" alt="{{ $br['title'] }}" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="doc-scrim"></div>
+                    <div class="absolute top-5 inset-x-5 flex items-center justify-between gap-2 z-10">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--color-night)]/82 text-sm font-bold text-[var(--color-mist)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>{{ $br['badge'] }}</span>
+                        </span>
+                        @if($br['rating'])
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--color-night)]/82 text-sm font-bold text-[var(--color-mist)]">
+                                <i class="fa-solid fa-star text-xs text-[var(--color-gold)]" aria-hidden="true"></i>
+                                <span>{{ $br['rating'] }}</span>
+                            </span>
+                        @endif
+                    </div>
+                    <div class="absolute inset-x-0 bottom-0 p-5 z-10 text-right">
+                        <h3 class="text-xl font-bold text-[var(--color-mist)] font-heading leading-snug">{{ $br['title'] }}</h3>
+                        <p class="mt-2 text-base text-[var(--doc-ink-light-muted)] leading-relaxed line-clamp-2">{{ $br['text'] }}</p>
                     </div>
                 </a>
             @endforeach
@@ -514,374 +681,400 @@
 </section>
 
 {{-- ===================================================================
-     6. INTEGRATED JOURNEY · cinematic 7-station mountain timeline
+     4. 7-STOP JOURNEY · storyboard card ABOVE gold-highlighted timeline
      =================================================================== --}}
 @php
     $stations = [
-        ['step' => 1, 'title' => 'مدينة جازان',          'subtitle' => 'نقطة الانطلاق والتجهيز',        'desc' => 'نقطة الانطلاق والتجمع وتجهيز المركبات والتعريف بالمرشد السياحي ومسار الرحلة اليومية واستلام ضيافة الصباح.',                    'icon' => 'fa-car',            'time' => '07:30 ص', 'elevation' => '40 م',    'tag' => 'تجهيز وانطلاق',   'image' => '/images/jazan_coastal_beach.jpg'],
-        ['step' => 2, 'title' => 'صعود فيفا',            'subtitle' => 'عناق السحاب والمدرجات',         'desc' => 'عبور الطرق المعلقة الشاهقة والتمتع بظاهرة بحر الضباب ومشاهدة المدرجات الخضراء المصنفة كأعجوبة معمارية زراعية.',               'icon' => 'fa-mountain',       'time' => '09:00 ص', 'elevation' => '1,800 م', 'tag' => 'بانوراما وضباب',  'image' => '/images/al_dharb_viewpoint.jpg'],
-        ['step' => 3, 'title' => 'مزرعة البن الخولاني',  'subtitle' => 'تجربة التراث الزراعي العريق',   'desc' => 'جولة حية بين شجيرات البن الخولاني المعمّرة، والتعرف على مراحل الجني والتجفيف، وتذوق فنجان القهوة السعودية الفاخرة.',          'icon' => 'fa-mug-hot',        'time' => '11:00 ص', 'elevation' => '1,650 م', 'tag' => 'تذوق وضيافة',     'image' => '/images/coffee_terraces.jpg'],
-        ['step' => 4, 'title' => 'الغداء الجازاني',      'subtitle' => 'مأدبة شعبية في قلب الطبيعة',    'desc' => 'جلسة تقليدية مع مأدبة غداء شعبية حافلة بخيرات المنطقة: سمك المغش، خبز الميفا الحار، والمرق الجبلي المنعش.',                    'icon' => 'fa-utensils',       'time' => '01:30 م', 'elevation' => '1,500 م', 'tag' => 'مذاقات أصيلة',    'image' => '/images/detail_village.jpg'],
-        ['step' => 5, 'title' => 'مطل الريث',            'subtitle' => 'وقفة تأمل واستراحة فوق القمم',  'desc' => 'وقفة تصوير بانورامية فوق السحاب وتأمل تشكيلات الجبال الشاهقة والتقاط صور تذكارية في أعلى شرفة بالمنطقة.',                      'icon' => 'fa-camera',         'time' => '03:30 م', 'elevation' => '2,050 م', 'tag' => 'تصوير استثنائي',  'image' => '/images/jazan_alreeth_viewpoint.jpg'],
-        ['step' => 6, 'title' => 'وادي لجب',             'subtitle' => 'مغامرة الشقوق والصخور المائية', 'desc' => 'مغامرة مشي واستكشاف خفيفة بين الشقوق الصخرية الشاهقة، وسماع خرير المياه العذبة والشلالات الجارية.',                            'icon' => 'fa-person-hiking',  'time' => '05:00 م', 'elevation' => '650 م',   'tag' => 'مغامرة واستكشاف', 'image' => '/images/wadi_lajab.jpg'],
-        ['step' => 7, 'title' => 'العودة للمدينة',       'subtitle' => 'ختام الرحلة واقتناء الهدايا',   'desc' => 'النزول التدريجي نحو جازان محملين بالذكريات والصور الجميلة واقتناء منتجات البن والعسل الطبيعي من المزارعين.',                    'icon' => 'fa-flag-checkered', 'time' => '07:30 م', 'elevation' => '40 م',    'tag' => 'ذكريات وهدايا',   'image' => '/images/sunset_marine.jpg'],
+        ['step' => 1, 'title' => 'مدينة جازان',         'subtitle' => 'نقطة الانطلاق والتجهيز',        'desc' => 'نقطة الانطلاق والتجمع وتجهيز المركبات والتعريف بالمرشد السياحي ومسار الرحلة اليومية واستلام ضيافة الصباح.',           'icon' => 'fa-car',            'time' => '07:30 ص', 'elevation' => '40 م',    'tag' => 'تجهيز وانطلاق',   'image' => '/images/jazan_coastal_beach.jpg'],
+        ['step' => 2, 'title' => 'صعود فيفا',           'subtitle' => 'عناق السحاب والمدرجات',         'desc' => 'عبور الطرق المعلقة الشاهقة والتمتع بظاهرة بحر الضباب ومشاهدة المدرجات الخضراء المصنفة كأعجوبة معمارية زراعية.',      'icon' => 'fa-mountain',       'time' => '09:00 ص', 'elevation' => '1,800 م', 'tag' => 'بانوراما وضباب',  'image' => '/images/al_dharb_viewpoint.jpg'],
+        ['step' => 3, 'title' => 'مزرعة البن الخولاني', 'subtitle' => 'تجربة التراث الزراعي العريق',   'desc' => 'جولة حية بين شجيرات البن الخولاني المعمّرة، والتعرف على مراحل الجني والتجفيف، وتذوق فنجان القهوة السعودية الفاخرة.', 'icon' => 'fa-mug-hot',        'time' => '11:00 ص', 'elevation' => '1,650 م', 'tag' => 'تذوق وضيافة',     'image' => '/images/coffee_terraces_hd.jpg'],
+        ['step' => 4, 'title' => 'الغداء الجازاني',     'subtitle' => 'مأدبة شعبية في قلب الطبيعة',    'desc' => 'جلسة تقليدية مع مأدبة غداء شعبية حافلة بخيرات المنطقة: سمك المغش، خبز الميفا الحار، والمرق الجبلي المنعش.',           'icon' => 'fa-utensils',       'time' => '01:30 م', 'elevation' => '1,500 م', 'tag' => 'مذاقات أصيلة',    'image' => '/images/detail_village.jpg'],
+        ['step' => 5, 'title' => 'مطل الريث',           'subtitle' => 'وقفة تأمل واستراحة فوق القمم',  'desc' => 'وقفة تصوير بانورامية فوق السحاب وتأمل تشكيلات الجبال الشاهقة والتقاط صور تذكارية في أعلى شرفة بالمنطقة.',             'icon' => 'fa-camera',         'time' => '03:30 م', 'elevation' => '2,050 م', 'tag' => 'تصوير استثنائي',  'image' => '/images/jazan_alreeth_viewpoint.jpg'],
+        ['step' => 6, 'title' => 'وادي لجب',            'subtitle' => 'مغامرة الشقوق والصخور المائية', 'desc' => 'مغامرة مشي واستكشاف خفيفة بين الشقوق الصخرية الشاهقة، وسماع خرير المياه العذبة والشلالات الجارية.',                   'icon' => 'fa-person-hiking',  'time' => '05:00 م', 'elevation' => '650 م',   'tag' => 'مغامرة واستكشاف', 'image' => '/images/wadi_lajab_hd.jpg'],
+        ['step' => 7, 'title' => 'العودة للمدينة',      'subtitle' => 'ختام الرحلة واقتناء الهدايا',   'desc' => 'النزول التدريجي نحو جازان محملين بالذكريات والصور الجميلة واقتناء منتجات البن والعسل الطبيعي من المزارعين.',           'icon' => 'fa-flag-checkered', 'time' => '07:30 م', 'elevation' => '40 م',    'tag' => 'ذكريات وهدايا',   'image' => '/images/footer_sunset_coast.jpg'],
     ];
     $st0 = $stations[0];
 @endphp
-<section id="journey" class="mg-section mg-bg-dark mg-grid-pattern">
-    <div class="mg-orb mg-orb-cyan w-[34rem] h-[34rem] -top-44 -right-24 opacity-80" data-speed="0.1"></div>
-    <div class="mg-orb mg-orb-sky w-96 h-96 bottom-0 -left-24 opacity-70" data-speed="0.08"></div>
-    <div class="mg-wrap">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10 sm:mb-12">
-            <x-mg.section-head class="!mb-0 lg:text-right" align="right" eyebrow="نموذج رحلة متكاملة · مسار القمم والمطلات" icon="fa-mountain" title="مسار جبال جازان: الرحلة في 7 محطات"
-                text="انقر على أي محطة لاستكشاف برنامجها، تفاصيل التوقف، والمذاق الأصيل المعدّ لك من الصباح حتى المساء." />
-            <div class="mg-reveal w-full lg:w-auto flex items-center justify-between lg:justify-end gap-4 shrink-0 px-4 py-3 rounded-2xl bg-white/6 border border-white/15 backdrop-blur-xl">
-                <div class="text-right">
-                    <span class="block text-[10px] font-bold text-sky-200/70 tracking-wide">التقدّم في المسار</span>
-                    <div class="flex items-baseline gap-1 font-mono leading-none mt-1">
-                        <span id="stHeaderStep" class="text-xl font-black text-[#38BDF8]">01</span>
-                        <span class="text-xs text-white/45">/ 07</span>
+<section id="journey" class="doc-section doc-scenic-section border-t border-[var(--doc-border-dark)]/40">
+    <img src="/images/heritage_village_hd.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="doc-scenic-bg opacity-15">
+    <div class="doc-scenic-scrim"></div>
+
+    <div class="doc-container">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+            <x-mg.section-head
+                class="!mb-0"
+                align="right"
+                badge="نموذج رحلة متكاملة · مسار القمم والمطلات"
+                icon="fa-mountain"
+                title="مسار جبال جازان: الرحلة في 7 محطات"
+                subtitle="انقر على أي محطة لاستكشاف برنامجها، تفاصيل التوقف، والمذاق الأصيل المعدّ لك من الصباح حتى المساء." />
+
+            <div class="doc-reveal shrink-0 flex items-center gap-4">
+                <div class="font-mono font-bold text-3xl text-[var(--color-gold)] leading-none" id="stHeaderStep">01</div>
+                <div class="text-sm text-[var(--doc-ink-light-muted)]">
+                    <span class="block font-bold text-[var(--color-mist)]">من 07 محطات</span>
+                    <div class="w-28 h-1.5 rounded-full bg-white/15 overflow-hidden mt-1.5">
+                        <div id="stHeaderProgress" class="h-full rounded-full bg-[var(--color-gold)] transition-transform duration-500 origin-right" style="transform: scaleX(0.143);"></div>
                     </div>
-                </div>
-                <div class="w-24 sm:w-28 h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div id="stHeaderProgress" class="h-full rounded-full bg-gradient-to-l from-[#38BDF8] to-[#06B6D4] transition-all duration-500" style="width: 14.3%;"></div>
                 </div>
             </div>
         </div>
 
-        {{-- Precision Timeline Rail (Desktop aligned line / Mobile snap strip) --}}
-        <div class="relative mb-8 sm:mb-10 mg-reveal">
-            {{-- Horizontal track connecting circular station nodes on desktop --}}
-            <div class="hidden lg:block absolute top-6 inset-x-[7.14%] h-[3px] rounded-full bg-white/12 pointer-events-none" aria-hidden="true">
-                <div id="stTrackProgress" class="h-full rounded-full bg-gradient-to-l from-[#38BDF8] via-[#06B6D4] to-[#0891B2] shadow-[0_0_16px_rgba(56,189,248,0.65)] transition-all duration-500 ease-out" style="width: 0%;"></div>
+        {{-- MAIN STORYBOARD CARD FIRST (matches mockup) --}}
+        <div id="stCard" class="doc-card-glass doc-reveal overflow-hidden mb-8">
+            <div class="grid lg:grid-cols-12 items-stretch">
+                {{-- Editorial Dark Glass Panel (5 cols, RIGHT in RTL) --}}
+                <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-right order-2 lg:order-1">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 text-sm font-bold text-[var(--color-aqua)]">
+                            <i id="stIcon" class="fa-solid {{ $st0['icon'] }}" aria-hidden="true"></i>
+                            <span id="stBadge">المحطة 1 من 7 · مسار جبال جازان</span>
+                        </div>
+                        <div>
+                            <h3 id="stTitle" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[var(--color-mist)] font-heading leading-tight">{{ $st0['title'] }}</h3>
+                            <p id="stSub" class="text-base font-bold text-[var(--color-aqua)] mt-1.5">{{ $st0['subtitle'] }}</p>
+                        </div>
+                        <p id="stDesc" class="text-base text-[var(--doc-ink-light-muted)] leading-[1.75]">{{ $st0['desc'] }}</p>
+
+                        <dl class="grid grid-cols-3 gap-3 pt-2">
+                            <div class="rounded-2xl bg-white/6 border border-white/12 p-3 text-center">
+                                <dt class="text-xs text-[var(--doc-ink-light-muted)] mb-1">الوقت</dt>
+                                <dd id="stStatTime" class="text-sm font-bold text-[var(--color-mist)] font-mono">{{ $st0['time'] }}</dd>
+                            </div>
+                            <div class="rounded-2xl bg-white/6 border border-white/12 p-3 text-center">
+                                <dt class="text-xs text-[var(--doc-ink-light-muted)] mb-1">الارتفاع</dt>
+                                <dd id="stElev" class="text-sm font-bold text-[var(--color-aqua)] font-mono">{{ $st0['elevation'] }}</dd>
+                            </div>
+                            <div class="rounded-2xl bg-white/6 border border-white/12 p-3 text-center">
+                                <dt class="text-xs text-[var(--doc-ink-light-muted)] mb-1">النشاط</dt>
+                                <dd id="stStatTag" class="text-sm font-bold text-[var(--color-mist)] truncate">{{ $st0['tag'] }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-white/12 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5" id="stDots">
+                            @foreach($stations as $i => $st)
+                                <button type="button" data-station-dot="{{ $i }}" aria-label="الانتقال للمحطة {{ $st['step'] }}"
+                                        class="st-dot h-2 rounded-full transition-all duration-300 cursor-pointer {{ $i === 0 ? 'w-7 bg-[var(--color-gold)]' : 'w-2 bg-white/30' }}"></button>
+                            @endforeach
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" id="stPrev" class="w-11 h-11 rounded-full bg-white/10 border border-white/20 text-[var(--color-mist)] flex items-center justify-center cursor-pointer" aria-label="المحطة السابقة">
+                                <i class="fa-solid fa-chevron-right text-sm" aria-hidden="true"></i>
+                            </button>
+                            <button type="button" id="stNext" class="doc-btn-gold !py-2.5 !px-5 !text-sm !min-h-[44px]" aria-label="المحطة التالية">
+                                <span>التالية</span>
+                                <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Large Scenic Crossfading Image (7 cols, LEFT in RTL) --}}
+                <div class="relative lg:col-span-7 min-h-[280px] sm:min-h-[380px] lg:min-h-[480px] overflow-hidden bg-[var(--color-night)] order-1 lg:order-2">
+                    @foreach($stations as $i => $st)
+                        <img src="{{ $st['image'] }}"
+                             alt="{{ $st['title'] }}"
+                             data-station-img="{{ $i }}"
+                             loading="{{ $i === 0 ? 'eager' : 'lazy' }}"
+                             decoding="async"
+                             class="absolute inset-0 w-full h-full object-cover transition-opacity duration-500 {{ $i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none' }}">
+                    @endforeach
+                    <div class="doc-scrim"></div>
+                    <div class="absolute top-6 inset-x-6 flex items-center justify-between gap-2 z-10">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-bold text-[var(--color-mist)]">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span id="stTag">{{ $st0['tag'] }}</span>
+                        </span>
+                        <span id="stTime" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--color-night)]/82 border border-[var(--doc-border-dark)] text-sm font-mono font-bold text-[var(--color-aqua)]">{{ $st0['time'] }}</span>
+                    </div>
+                    <div class="absolute bottom-5 end-6 z-10 font-mono text-6xl sm:text-7xl font-bold text-[var(--color-mist)]/85 leading-none" id="stNum">01</div>
+                </div>
+            </div>
+        </div>
+
+        {{-- 7-STOP TIMELINE RAIL BELOW CARD (gold active node, matches mockup) --}}
+        <div class="relative doc-reveal">
+            <div class="hidden lg:block absolute top-[22px] inset-x-[6%] h-[2px] bg-white/15 pointer-events-none" aria-hidden="true">
+                <div id="stTrackProgress" class="h-full bg-[var(--color-gold)] transition-transform duration-500 origin-right" style="transform: scaleX(0);"></div>
             </div>
 
-            <div id="stTimelineScroll" class="relative overflow-x-auto snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0 -mx-4 px-4 lg:mx-0 lg:px-0 mg-edge-fade-dark">
-                <div class="relative flex lg:grid lg:grid-cols-7 gap-2.5 sm:gap-3 w-max lg:w-full">
-                    {{-- Mobile connecting rail scrolling with station nodes --}}
-                    <div class="lg:hidden absolute top-[1.375rem] sm:top-6 inset-x-16 h-[2px] rounded-full bg-white/15 pointer-events-none" aria-hidden="true"></div>
+            <div id="stTimelineScroll" class="relative overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 lg:mx-0 lg:px-0 pb-2 lg:pb-0">
+                <div class="flex lg:grid lg:grid-cols-7 gap-3 w-max lg:w-full">
                     @foreach($stations as $i => $st)
-                        <button type="button" data-station="{{ $i }}" aria-label="{{ $st['title'] }}" aria-pressed="{{ $i === 0 ? 'true' : 'false' }}"
-                                class="mg-st-node snap-start group shrink-0 w-[8.25rem] sm:w-[9.5rem] lg:w-auto flex flex-col items-center text-center cursor-pointer focus:outline-none {{ $i === 0 ? 'is-active is-passed' : '' }}">
-                            <div class="mg-st-circle relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-sm sm:text-base mb-2.5 sm:mb-3">
-                                <i class="fa-solid {{ $st['icon'] }}"></i>
-                            </div>
-                            <div class="mg-st-meta w-full rounded-2xl px-2.5 py-2.5 sm:px-3 sm:py-3 flex flex-col items-center min-h-[4.65rem] sm:min-h-[5.15rem] justify-between backdrop-blur-md">
-                                <span class="mg-st-step font-mono text-[10px] font-black tracking-wider text-white/50">0{{ $st['step'] }}</span>
-                                <span class="mg-st-name text-xs font-extrabold text-sky-100/85 leading-snug line-clamp-2 my-0.5">{{ $st['title'] }}</span>
-                                <span class="text-[10px] font-semibold text-sky-200/55">{{ $st['time'] }}</span>
-                            </div>
+                        <button type="button" data-station="{{ $i }}" aria-pressed="{{ $i === 0 ? 'true' : 'false' }}"
+                                class="doc-stop-node snap-start shrink-0 min-w-[116px] lg:min-w-0 flex flex-col items-center gap-2.5 text-center cursor-pointer focus:outline-none {{ $i === 0 ? 'is-active is-passed' : '' }}">
+                            <span class="doc-stop-circle relative z-10 w-11 h-11 rounded-full bg-[var(--color-night)] border-2 border-white/25 text-[var(--color-mist)] flex items-center justify-center text-sm transition-transform duration-300">
+                                <i class="fa-solid {{ $st['icon'] }}" aria-hidden="true"></i>
+                            </span>
+                            <span class="doc-stop-label text-sm font-bold text-[var(--doc-ink-light-muted)] whitespace-nowrap lg:whitespace-normal leading-snug">{{ $st['title'] }}</span>
+                            <span class="font-mono text-xs text-[var(--doc-ink-light-muted)]/70">{{ $st['time'] }}</span>
                         </button>
                     @endforeach
                 </div>
             </div>
         </div>
-
-        {{-- Immersive Cinema Stage Card --}}
-        <div class="max-w-6xl mx-auto mg-reveal mg-reveal-scale">
-            <div id="stCard" class="relative rounded-[2rem] overflow-hidden border border-white/15 bg-[#072430]/95 shadow-[0_32px_90px_-18px_rgba(0,0,0,0.72),0_0_0_1px_rgba(56,189,248,0.14)] backdrop-blur-2xl" style="transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .35s ease;">
-                <div class="grid lg:grid-cols-12 items-stretch">
-                    {{-- Left / Top Full-Bleed Scenic Media (7 cols) --}}
-                    <div class="relative lg:col-span-7 min-h-[16.5rem] sm:min-h-[22rem] lg:min-h-[29rem] overflow-hidden bg-[#051b24]">
-                        <img id="stImg" src="{{ $st0['image'] }}" alt="{{ $st0['title'] }}" class="absolute inset-0 w-full h-full object-cover mg-img-live transition-opacity duration-300">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#072430] via-[#072430]/25 to-[#072430]/25 lg:bg-gradient-to-l lg:from-[#072430] lg:via-[#072430]/20 lg:to-transparent"></div>
-
-                        {{-- Top Image HUD Pills --}}
-                        <div class="absolute top-4 inset-x-4 sm:top-5 sm:inset-x-5 flex items-center justify-between gap-2 z-10">
-                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#072430]/70 backdrop-blur-md border border-white/20 text-[11px] font-black text-white shadow-lg">
-                                <i class="fa-solid fa-tag text-[#38BDF8] text-[10px]"></i>
-                                <span id="stTag">{{ $st0['tag'] }}</span>
-                            </span>
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#072430]/70 backdrop-blur-md border border-white/20 text-[11px] font-bold text-sky-100 font-mono shadow-lg">
-                                <i class="fa-regular fa-clock text-[#38BDF8] text-[10px]"></i>
-                                <span id="stTime">{{ $st0['time'] }}</span>
-                            </span>
-                        </div>
-
-                        {{-- Bottom Station Index Overlay --}}
-                        <div class="absolute bottom-4 right-5 sm:bottom-5 sm:right-6 z-10 flex items-end gap-3">
-                            <span id="stNum" class="text-6xl sm:text-7xl font-black leading-none text-white/95 drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)] font-mono">01</span>
-                            <div class="pb-1.5 hidden sm:block">
-                                <span class="block text-[10px] font-bold tracking-widest text-[#38BDF8] uppercase">محطة الرحلة</span>
-                                <span class="block text-xs font-bold text-sky-100/80">من أصل 07 محطات</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Right / Bottom Editorial Control Panel (5 cols) --}}
-                    <div class="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-right relative">
-                        <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-l from-transparent via-[#38BDF8]/40 to-transparent lg:hidden"></div>
-
-                        <div class="space-y-4">
-                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#38BDF8]/12 border border-[#38BDF8]/30 text-[11px] font-black text-[#38BDF8]">
-                                <i id="stIcon" class="fa-solid {{ $st0['icon'] }}"></i>
-                                <span id="stBadge">المحطة 1 من 7 · مسار جبال جازان</span>
-                            </div>
-
-                            <div>
-                                <h3 id="stTitle" class="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">{{ $st0['title'] }}</h3>
-                                <p id="stSub" class="text-sm sm:text-base font-bold text-[#38BDF8] mt-1.5">{{ $st0['subtitle'] }}</p>
-                            </div>
-
-                            <p id="stDesc" class="text-sm sm:text-[0.96rem] text-sky-100/85 leading-[1.9] pt-1">{{ $st0['desc'] }}</p>
-
-                            {{-- Clean 3-Stat Telemetry Strip --}}
-                            <div class="grid grid-cols-3 gap-2.5 pt-3">
-                                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
-                                    <span class="block text-[10px] font-bold text-sky-200/60 mb-0.5">التوقيت</span>
-                                    <span id="stStatTime" class="block text-xs sm:text-sm font-black text-white">{{ $st0['time'] }}</span>
-                                </div>
-                                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
-                                    <span class="block text-[10px] font-bold text-sky-200/60 mb-0.5">الارتفاع</span>
-                                    <span id="stElev" class="block text-xs sm:text-sm font-black text-[#38BDF8]">{{ $st0['elevation'] }}</span>
-                                </div>
-                                <div class="rounded-2xl bg-white/5 border border-white/10 p-3 text-center">
-                                    <span class="block text-[10px] font-bold text-sky-200/60 mb-0.5">الطابع</span>
-                                    <span id="stStatTag" class="block text-xs font-black text-white truncate">{{ $st0['tag'] }}</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Bottom Progress & Controls --}}
-                        <div class="mt-7 pt-5 border-t border-white/10 space-y-4">
-                            <div class="flex items-center gap-1.5" id="stDots">
-                                @foreach($stations as $i => $st)
-                                    <button type="button" data-station-dot="{{ $i }}" aria-label="الانتقال للمحطة {{ $st['step'] }}" class="st-dot h-2 rounded-full transition-all duration-300 cursor-pointer {{ $i === 0 ? 'w-8 bg-[#38BDF8]' : 'w-2 bg-white/25 hover:bg-white/50' }}"></button>
-                                @endforeach
-                            </div>
-                            <div class="flex items-center justify-between gap-3">
-                                <span class="text-[11px] font-semibold text-sky-200/55 hidden sm:inline">استخدم الأسهم أو مرّر للتبديل</span>
-                                <div class="flex items-center gap-2.5 w-full sm:w-auto justify-between sm:justify-end">
-                                    <button type="button" id="stPrev" class="w-11 h-11 rounded-xl bg-white/8 hover:bg-white/18 border border-white/15 text-white transition flex items-center justify-center cursor-pointer shrink-0 active:scale-95" aria-label="المحطة السابقة">
-                                        <i class="fa-solid fa-chevron-right text-sm"></i>
-                                    </button>
-                                    <button type="button" id="stNext" class="mg-btn grow sm:grow-0 !py-2.5 !px-6 !text-xs sm:!text-sm" aria-label="المحطة التالية">
-                                        <span>المحطة التالية</span>
-                                        <i class="fa-solid fa-arrow-left text-xs"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </div>
 </section>
 
 {{-- ===================================================================
-     7. SMART MAP · architectural command-center Leaflet viewer
+     5. SMART TOURISM MAP · warm sand + dark oceanic CartoDB map + thumbnails
      =================================================================== --}}
 @php
     $mapFilters = [
-        ['all', 'كل الوجهات', 12, 'fa-layer-group', '#06B6D4'],
-        ['mountains-and-viewpoints', 'الجبال والمطلات', 3, 'fa-mountain', '#164E63'],
-        ['sea-and-islands', 'الجزر والشواطئ', 3, 'fa-umbrella-beach', '#06B6D4'],
-        ['adventures-and-valleys', 'الأودية والمغامرات', 3, 'fa-person-hiking', '#38BDF8'],
-        ['coffee-and-farms', 'البن والمزارع', 2, 'fa-mug-hot', '#0e3b4d'],
-        ['heritage-and-forts', 'التراث والحصون', 1, 'fa-chess-rook', '#D97706'],
+        ['all', 'كل الوجهات', 12, 'fa-layer-group'],
+        ['mountains-and-viewpoints', 'الجبال والمطلات', 3, 'fa-mountain'],
+        ['sea-and-islands', 'الجزر والشواطئ', 3, 'fa-umbrella-beach'],
+        ['adventures-and-valleys', 'الأودية والمغامرات', 3, 'fa-person-hiking'],
+        ['coffee-and-farms', 'البن والمزارع', 2, 'fa-mug-hot'],
+        ['heritage-and-forts', 'التراث والحصون', 1, 'fa-chess-rook'],
     ];
 @endphp
-<section class="mg-section mg-bg-light mg-grid-pattern">
-    <div class="mg-orb mg-orb-cyan w-96 h-96 top-0 -left-20" data-speed="0.09"></div>
-    <div class="mg-orb mg-orb-sky w-80 h-80 bottom-0 -right-16" data-speed="0.07"></div>
-    <div class="mg-wrap">
-        <x-mg.section-head eyebrow="استكشاف جغرافي تفاعلي حي" icon="fa-map-location-dot" title="الخريطة السياحية الذكية"
-            text="استعرض شبكة الوجهات المتصلة وتعرّف على المعالم القريبة من مسارك في آنٍ واحد مع بيانات الارتفاع والتقييمات." />
+<section id="smartMapSection" class="doc-section doc-surface-sand">
+    <div class="doc-container">
+        <x-mg.section-head
+            align="right"
+            badge="استكشاف جغرافي تفاعلي حي"
+            icon="fa-map-location-dot"
+            title="الخريطة السياحية الذكية"
+            subtitle="استعرض شبكة الوجهات المتصلة وتعرّف على المعالم القريبة من مسارك في آنٍ واحد مع بيانات الارتفاع والتقييمات."
+            :href="route('map.index')"
+            linkLabel="فتح الخريطة الكاملة" />
 
-        {{-- Unified Filter Dock --}}
-        <div class="mg-reveal mb-5 sm:mb-6 flex justify-center">
-            <div class="w-full lg:w-auto flex items-center lg:justify-center overflow-x-auto no-scrollbar gap-2 p-2 rounded-2xl lg:rounded-full bg-white/80 backdrop-blur-xl border border-[#06B6D4]/20 shadow-[0_8px_28px_-12px_rgba(22,78,99,0.2)]">
-                @foreach($mapFilters as $i => $mf)
-                    <button type="button" data-map-filter="{{ $mf[0] }}" class="map-filter-btn mg-chip shrink-0 !py-2 !px-3.5 sm:!px-4 !text-xs {{ $i === 0 ? 'is-active' : '' }}">
-                        <i class="fa-solid {{ $mf[3] }}"></i>
-                        <span>{{ $mf[1] }}</span>
-                        <span class="mg-count">{{ $mf[2] }}</span>
-                    </button>
-                @endforeach
-            </div>
+        {{-- Filter Chips --}}
+        <div class="doc-reveal flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-6 -mx-4 px-4 md:mx-0 md:px-0">
+            @foreach($mapFilters as $i => $mf)
+                <button type="button" data-map-filter="{{ $mf[0] }}"
+                        class="map-filter-btn doc-filter-chip shrink-0 inline-flex items-center gap-2 cursor-pointer {{ $i === 0 ? 'is-active' : '' }}">
+                    <i class="fa-solid {{ $mf[3] }} text-xs" aria-hidden="true"></i>
+                    <span>{{ $mf[1] }}</span>
+                    <span class="font-mono text-xs opacity-75">{{ $mf[2] }}</span>
+                </button>
+            @endforeach
         </div>
 
-        {{-- Architectural Command-Center Map Shell --}}
-        <div class="mg-reveal mg-reveal-scale overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#072430] via-[#0b3140] to-[#164E63] p-2.5 sm:p-3.5 border border-[#38BDF8]/25 shadow-[0_30px_80px_-20px_rgba(7,36,48,0.48)]">
-            <div class="grid lg:grid-cols-12 gap-3 items-stretch">
-                {{-- Map Canvas (9 cols on desktop) --}}
-                <div class="lg:col-span-9 min-w-0 relative rounded-[1.4rem] overflow-hidden border border-white/15 bg-[#E0F2FE]">
-                    <div id="homeInteractiveMap" class="isolate w-full h-[340px] sm:h-[440px] lg:h-[560px] z-0"></div>
-
-                    {{-- Floating Top Status Bar --}}
-                    <div class="pointer-events-none absolute top-3 inset-x-3 sm:top-4 sm:inset-x-4 z-[400] flex items-center justify-between gap-2">
-                        <div class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#072430]/88 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-black text-white shadow-lg">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] mg-pulse"></span>
+        {{-- Dark Framed Map + Thumbnail Side List / Mobile Bottom Sheet --}}
+        <div class="doc-reveal rounded-[24px] overflow-hidden border border-[var(--doc-border-light)] shadow-[var(--doc-shadow-card-dark)] bg-[var(--color-night)]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                {{-- Map Canvas (DARK CartoDB tiles!) --}}
+                <div class="lg:col-span-8 min-w-0 relative doc-dark-map bg-[var(--color-night)]">
+                    <div id="homeInteractiveMap" class="isolate w-full h-[380px] sm:h-[460px] lg:h-[580px] z-0"></div>
+                    <div class="pointer-events-none absolute top-5 inset-x-5 z-[400] flex items-center justify-between gap-2">
+                        <span class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[var(--color-night)]/88 text-[var(--color-mist)] text-sm font-bold border border-[var(--doc-border-dark)]">
+                            <span class="w-2 h-2 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
                             <span id="mapLiveCount">جاري تحميل الوجهات...</span>
-                        </div>
-                        <button type="button" id="mapResetBtn" class="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/92 hover:bg-white text-[#164E63] border border-[#06B6D4]/25 text-[11px] font-black shadow-lg transition cursor-pointer active:scale-95">
-                            <i class="fa-solid fa-crosshairs text-[#06B6D4]"></i>
+                        </span>
+                        <button type="button" id="mapResetBtn" class="pointer-events-auto min-h-[44px] inline-flex items-center gap-2 px-4 rounded-full bg-white text-[var(--color-deep)] text-sm font-bold shadow-md cursor-pointer">
+                            <i class="fa-solid fa-crosshairs text-[var(--color-teal)]" aria-hidden="true"></i>
                             <span class="hidden sm:inline">إعادة ضبط</span>
                         </button>
                     </div>
                 </div>
 
-                {{-- Live Destination Sidebar Rail (Desktop vertical / Mobile horizontal snap) --}}
-                <aside class="lg:col-span-3 min-w-0 overflow-hidden flex flex-col justify-between rounded-[1.4rem] bg-white/5 border border-white/12 p-3.5 sm:p-4 text-white">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/12">
-                            <div class="text-right">
-                                <span class="block text-[10px] font-bold text-[#38BDF8] tracking-wide">الدليل الحي</span>
-                                <h3 class="text-sm font-black text-white">الوجهات المعروضة</h3>
-                            </div>
-                            <span id="mapSidebarCount" class="px-2.5 py-1 rounded-lg bg-[#38BDF8]/15 border border-[#38BDF8]/30 text-[11px] font-mono font-black text-[#38BDF8]">12</span>
-                        </div>
+                {{-- Desktop Synced Side List (with destination thumbnails!) / Mobile Bottom Sheet --}}
+                <aside id="mapBottomSheet" class="doc-map-sheet lg:col-span-4 min-w-0 bg-[var(--color-night)] text-[var(--color-mist)] border-t lg:border-t-0 lg:border-r border-[var(--doc-border-dark)] flex flex-col">
+                    <button type="button" id="mapSheetToggle"
+                            class="lg:hidden w-full min-h-[52px] px-5 py-3 flex items-center justify-between gap-3 text-right cursor-pointer border-b border-white/10"
+                            aria-expanded="true" aria-controls="mapSidebarList">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-8 h-1 rounded-full bg-white/30" aria-hidden="true"></span>
+                            <span class="text-base font-bold text-[var(--color-mist)]">الوجهات المعروضة (<span id="mapSidebarCountMobile">12</span>)</span>
+                        </span>
+                        <i id="mapSheetChev" class="fa-solid fa-chevron-down text-xs text-[var(--color-aqua)] transition-transform duration-300" aria-hidden="true"></i>
+                    </button>
 
-                        <div id="mapSidebarList" class="flex lg:flex-col overflow-x-auto lg:overflow-x-visible lg:overflow-y-auto no-scrollbar lg:mg-dark-scroll gap-2.5 lg:max-h-[410px] pb-1 lg:pb-0 lg:pl-1 snap-x snap-mandatory">
-                            <div class="text-xs text-sky-100/60 py-4 text-center w-full">جاري جلب النقاط التفاعلية...</div>
-                        </div>
+                    <div class="hidden lg:flex items-center justify-between gap-3 p-5 border-b border-white/10">
+                        <h3 class="text-lg font-bold font-heading text-[var(--color-mist)]">الوجهات المعروضة</h3>
+                        <span id="mapSidebarCount" class="px-3 py-1 rounded-full bg-white/10 font-mono text-sm font-bold text-[var(--color-gold)]">12</span>
                     </div>
 
-                    <a href="{{ route('map.index') }}" class="mt-3.5 mg-btn w-full !py-2.5 !px-4 !text-xs shrink-0">
-                        <span>فتح الخريطة الكاملة</span>
-                        <i class="fa-solid fa-up-right-from-square text-[11px]"></i>
-                    </a>
-                </aside>
-            </div>
+                    <div id="mapSidebarList" class="doc-map-sheet-body p-4 space-y-2.5 lg:max-h-[440px]">
+                        <div class="text-base text-[var(--doc-ink-light-muted)] py-6 text-center">جاري جلب النقاط التفاعلية...</div>
+                    </div>
 
-            {{-- Sleek Bottom Legend Bar --}}
-            <div class="mt-3 px-3 sm:px-4 py-2 rounded-xl bg-white/5 border border-white/10 flex flex-wrap items-center justify-between gap-3 text-[11px] text-sky-100/80 font-bold">
-                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                    @foreach([['#164E63', 'جبال ومطلات'], ['#06B6D4', 'جزر وشواطئ'], ['#38BDF8', 'أودية ومغامرات'], ['#0e3b4d', 'مزارع بن'], ['#D97706', 'تراث وحصون']] as $leg)
-                        <span class="inline-flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-full ring-2 ring-white/70 shrink-0" style="background: {{ $leg[0] }};"></span>
-                            <span>{{ $leg[1] }}</span>
-                        </span>
-                    @endforeach
-                </div>
-                <span class="text-sky-200/65 inline-flex items-center gap-1.5">
-                    <i class="fa-solid fa-hand-pointer text-[#38BDF8]"></i>
-                    <span>انقر على أي وجهة للانتقال إليها مباشرة</span>
-                </span>
+                    <div class="p-4 pt-3 border-t border-white/10">
+                        <a href="{{ route('map.index') }}" class="doc-btn-gold w-full !text-sm">
+                            <span>فتح الخريطة الكاملة</span>
+                            <i class="fa-solid fa-up-right-from-square text-xs" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </aside>
             </div>
         </div>
     </div>
 </section>
 
 {{-- ===================================================================
-     8. AI TRIP PLANNER · structured cinematic bento console
+     6. AI TRIP PLANNER · moody golden sunset sea backdrop + gold CTA
      =================================================================== --}}
-<section class="mg-section mg-bg-white !py-12 sm:!py-20">
-    <div class="mg-wrap">
-        <div class="mg-aurora relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-10 lg:p-14 text-white border border-[#38BDF8]/30 shadow-[0_36px_90px_-24px_rgba(7,36,48,0.58)] mg-reveal mg-reveal-scale">
-            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 26px 26px;"></div>
-            <div class="mg-orb mg-orb-sky w-80 h-80 -top-24 -right-12 opacity-60"></div>
-            <div class="mg-orb mg-orb-cyan w-80 h-80 -bottom-24 left-8 opacity-60"></div>
+<section id="aiSection" class="doc-section doc-scenic-section">
+    <img src="/images/footer_sunset_coast.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="doc-scenic-bg opacity-45">
+    <div class="doc-scenic-scrim-soft"></div>
 
-            <div class="relative z-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {{-- Editorial Pitch (5 cols) --}}
-                <div class="lg:col-span-5 text-right space-y-5 sm:space-y-6">
-                    <span class="mg-eyebrow !text-[#38BDF8] !bg-white/10 !border-white/25"><i class="fa-solid fa-wand-magic-sparkles"></i> مساعدك السياحي الذكي الذاتي</span>
-                    <h2 class="mg-title !text-white !text-2xl sm:!text-4xl !leading-snug">مخطط الرحلات (AI):<br class="hidden sm:block"> صمّم جدول رحلتك في <span class="mg-text-grad">ثوانٍ</span></h2>
-                    <p class="text-sm sm:text-base text-sky-100/85 leading-[1.9]">حدد عدد أيام إقامتك، اهتماماتك (عائلية، شبابية، استرخاء أو مغامرة)، وسيقوم الذكاء الاصطناعي بإنشاء مسار مخصص بدقة لأجمل محطات جازان مع حساب أوقات القيادة ومواعيد الشمس.</p>
+    <div class="doc-container">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div class="lg:col-span-5 text-right space-y-6 doc-reveal">
+                <span class="doc-badge">
+                    <span class="doc-badge-dot" aria-hidden="true"></span>
+                    <i class="fa-solid fa-wand-magic-sparkles text-xs" aria-hidden="true"></i>
+                    <span>مساعدك السياحي الذكي الذاتي</span>
+                </span>
+                <h2 class="doc-heading !text-[var(--color-mist)]">مخطط الرحلات (AI): صمّم جدول رحلتك في <span class="text-[var(--color-gold)]">ثوانٍ</span></h2>
+                <p class="doc-subtitle ms-0 !text-[var(--doc-ink-light-muted)]">حدد عدد أيام إقامتك، اهتماماتك (عائلية، شبابية، استرخاء أو مغامرة)، وسيقوم الذكاء الاصطناعي بإنشاء مسار مخصص بدقة لأجمل محطات جازان مع حساب أوقات القيادة ومواعيد الشمس.</p>
+                <div class="pt-2">
+                    <a href="{{ route('map.index') }}#aiPlanner" class="doc-btn-gold w-full sm:w-auto">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sm" aria-hidden="true"></i>
+                        <span>خطط لرحلتك بالذكاء الاصطناعي مجاناً</span>
+                    </a>
+                </div>
+            </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 pt-1">
-                        @foreach([['fa-clock', 'توزيع ذكي لأوقات القيادة والتوقف'], ['fa-cloud-sun', 'مراعاة الطقس ومواعيد الغروب'], ['fa-sliders', 'قابل للتخصيص حسب الميزانية والاهتمام']] as $feat)
-                            <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-sky-100/90">
-                                <span class="w-7 h-7 rounded-lg bg-[#38BDF8]/18 border border-[#38BDF8]/35 text-[#38BDF8] flex items-center justify-center text-xs shrink-0"><i class="fa-solid {{ $feat[0] }}"></i></span>
-                                <span>{{ $feat[1] }}</span>
+            <div class="lg:col-span-7 doc-reveal">
+                <div class="doc-card-glass overflow-hidden">
+                    <div class="px-6 py-4 border-b border-white/12 flex items-center justify-between gap-3">
+                        <span class="text-base font-bold text-[var(--color-mist)]">معاينة جدول رحلتك · يومان</span>
+                        <span class="inline-flex items-center gap-2 text-sm font-bold text-[var(--color-gold)]">
+                            <span class="w-2 h-2 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>توليد ذكي</span>
+                        </span>
+                    </div>
+
+                    <div class="p-6 space-y-4">
+                        <div class="rounded-[20px] bg-white/8 border border-white/14 p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-sm font-bold text-[var(--color-aqua)]">اليوم 1 · مسار القمم</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[var(--color-gold)]/20 text-[var(--color-gold)] text-xs font-bold">100% مكتمل</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[var(--color-mist)] font-heading mb-2">صعود فيفا وإقامة النزل الريفي</h3>
+                            <p class="text-base text-[var(--doc-ink-light-muted)]">08:00 صعود فيفا · 12:30 مأدبة الغداء · 04:00 مطل الريث</p>
+                        </div>
+
+                        <div class="rounded-[20px] bg-white/8 border border-white/14 p-5">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-sm font-bold text-[var(--color-aqua)]">اليوم 2 · جزر فرسان</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[var(--color-aqua)]/20 text-[var(--color-aqua)] text-xs font-bold">تأكيد فوري</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-[var(--color-mist)] font-heading mb-2">إبحار فرسان وسفاري الشعاب</h3>
+                            <p class="text-base text-[var(--doc-ink-light-muted)]">07:00 انطلاق العبارة · 10:00 غوص الشواطئ · 05:00 غروب فرسان</p>
+                        </div>
+                    </div>
+
+                    <div class="px-6 py-4 border-t border-white/12 text-sm font-bold text-[var(--color-aqua)]">
+                        توليد ذكي وموازنة دقيقة بين القيادة والاسترخاء
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{-- ===================================================================
+     7A. AR & 360° · interactive 3D rotating cube showcase
+     =================================================================== --}}
+@php
+    $cubeFaces = [
+        ['key' => 'front',  'cls' => 'doc-cube-face-front',  'img' => '/images/wadi_lajab_hd.jpg',          'label' => 'وادي لجب',        'sub' => 'شقوق وشلالات مائية'],
+        ['key' => 'right',  'cls' => 'doc-cube-face-right',  'img' => '/images/coastal_beach_hd.jpg',       'label' => 'شاطئ جازان',      'sub' => 'ساحل البحر الأحمر'],
+        ['key' => 'back',   'cls' => 'doc-cube-face-back',   'img' => '/images/farasan_paradise_hd.jpg',    'label' => 'جزر فرسان',       'sub' => 'شعب مرجانية بكر'],
+        ['key' => 'left',   'cls' => 'doc-cube-face-left',   'img' => '/images/coffee_terraces_hd.jpg',     'label' => 'البن الخولاني',   'sub' => 'مدرجات الداير وفيفا'],
+        ['key' => 'top',    'cls' => 'doc-cube-face-top',    'img' => '/images/mountain_viewpoints_hd.jpg', 'label' => 'قمم ومطلات جازان','sub' => 'إطلالات فوق السحاب'],
+        ['key' => 'bottom', 'cls' => 'doc-cube-face-bottom', 'img' => '/images/heritage_village_hd.jpg',    'label' => 'التراث والقرى',   'sub' => 'عمارة حجرية أصيلة'],
+    ];
+    $cubeQuickTabs = [
+        ['ry' => 0,    'rx' => -12, 'label' => 'وادي لجب',      'dot' => 'bg-[var(--color-gold)]'],
+        ['ry' => -90,  'rx' => -12, 'label' => 'شاطئ جازان',    'dot' => 'bg-[var(--color-aqua)]'],
+        ['ry' => -180, 'rx' => -12, 'label' => 'جزر فرسان',     'dot' => 'bg-[var(--color-aqua)]'],
+        ['ry' => -270, 'rx' => -12, 'label' => 'البن الخولاني', 'dot' => 'bg-[var(--color-gold)]'],
+    ];
+@endphp
+<section id="arSection" class="doc-section doc-surface-sand overflow-x-clip">
+    <div class="doc-container">
+        <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+            {{-- Right Column (RTL first): Editorial Copy & Upgraded 3D Feature Rows (6 cols) --}}
+            <div class="lg:col-span-6 text-right space-y-6 doc-reveal order-2 lg:order-1">
+                <x-mg.section-head
+                    class="!mb-0"
+                    align="right"
+                    badge="تقنيات المستقبل السياحي"
+                    icon="fa-vr-cardboard"
+                    title="الواقع المعزز (AR) والجولات الافتراضية 360°"
+                    subtitle="عندما يصل السائح إلى قرية أو حصن أثري، يوجّه كاميرا الهاتف فتظهر مجسمات ومعلومات ثلاثية الأبعاد تحكي تاريخ الموقع وتفاصيل عمارته الأصيلة. كما يمكن للمسافر استكشاف الوجهات افتراضياً قبل بدء الرحلة." />
+
+                <div class="space-y-3.5 pt-1" data-stagger="0.08">
+                    @foreach([
+                        ['fa-street-view', 'جولات افتراضية 360°', 'استكشف الوجهات والمعالم بزاوية بانورامية قبل الوصول'],
+                        ['fa-cube',        'مجسمات تفاعلية',      'عرض ثلاثي الأبعاد لتفاصيل القلاع والقرى التاريخية'],
+                        ['fa-headphones',  'إرشاد صوتي مكاني',    'حكايات ومعلومات صوتية تتزامن تلقائياً مع موقعك'],
+                    ] as $t)
+                        <div class="doc-card doc-reveal group p-4 sm:p-5 flex items-center justify-between gap-4 hover:-translate-y-1 transition-transform duration-300">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <span class="doc-icon-jewel w-13 h-13 rounded-2xl flex items-center justify-center text-lg shrink-0">
+                                    <i class="fa-solid {{ $t[0] }}" aria-hidden="true"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <h3 class="text-lg font-bold text-[var(--color-deep)] font-heading leading-snug">{{ $t[1] }}</h3>
+                                    <p class="text-sm sm:text-base text-[var(--doc-ink-muted)] mt-0.5 leading-relaxed">{{ $t[2] }}</p>
+                                </div>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-[var(--color-mist)] text-[var(--color-teal)] flex items-center justify-center text-xs shrink-0 transition-transform duration-300 group-hover:-translate-x-1">
+                                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                            </span>
+                        </div>
+                    @endforeach
+                </div>
+
+                {{-- Interactive 3D Cube Face Switcher --}}
+                <div class="flex flex-wrap items-center gap-2 pt-2">
+                    @foreach($cubeQuickTabs as $qi => $qt)
+                        <button type="button"
+                                data-cube-rx="{{ $qt['rx'] }}"
+                                data-cube-ry="{{ $qt['ry'] }}"
+                                class="cube-face-btn doc-filter-chip !min-h-[44px] !px-4 !text-sm inline-flex items-center gap-2 cursor-pointer {{ $qi === 0 ? 'is-active' : '' }}">
+                            <span class="w-2 h-2 rounded-full {{ $qt['dot'] }}" aria-hidden="true"></span>
+                            <span>{{ $qt['label'] }}</span>
+                        </button>
+                    @endforeach
+                </div>
+            </div>
+
+            {{-- Left Column (RTL second): Interactive 3D Rotating 360° Cube (6 cols) --}}
+            <div class="lg:col-span-6 doc-reveal order-1 lg:order-2 flex flex-col items-center">
+                <div id="arCubeStage" class="doc-cube-stage" role="region" aria-label="مكعب ثلاثي الأبعاد تفاعلي بزاوية 360 درجة">
+                    <div class="doc-cube-shadow" aria-hidden="true"></div>
+
+                    <div id="arCube" class="doc-cube">
+                        @foreach($cubeFaces as $face)
+                            <div class="doc-cube-face {{ $face['cls'] }}">
+                                <img src="{{ $face['img'] }}" alt="{{ $face['label'] }}" loading="lazy" decoding="async" draggable="false">
+                                <div class="doc-scrim"></div>
+
+                                <span class="absolute top-4 start-4 px-2.5 py-1 rounded-full bg-[var(--color-night)]/80 border border-white/20 text-[11px] font-bold text-[var(--color-mist)] inline-flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                                    <span>360°</span>
+                                </span>
+
+                                <div class="absolute bottom-4 inset-x-4 text-right">
+                                    <span class="block text-base sm:text-lg font-bold text-[var(--color-mist)] font-heading leading-tight">{{ $face['label'] }}</span>
+                                    <span class="block text-xs text-[var(--color-aqua)] font-semibold mt-0.5">{{ $face['sub'] }}</span>
+                                </div>
                             </div>
                         @endforeach
                     </div>
-
-                    <div class="pt-2">
-                        <a href="{{ route('map.index') }}#aiPlanner" class="mg-btn w-full sm:w-auto !px-7 !py-3.5" data-magnetic>
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span>خطط لرحلتك بالذكاء الاصطناعي مجاناً</span>
-                            <i class="fa-solid fa-arrow-left text-xs"></i>
-                        </a>
-                    </div>
                 </div>
 
-                {{-- Structured Itinerary Console Preview (7 cols — zero overlap on mobile & desktop!) --}}
-                <div class="lg:col-span-7">
-                    <div class="rounded-[1.75rem] bg-[#051d27]/78 backdrop-blur-2xl border border-white/18 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] overflow-hidden">
-                        {{-- Console Header Chrome --}}
-                        <div class="px-5 py-3.5 border-b border-white/12 bg-white/5 flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-2.5">
-                                <span class="flex items-center gap-1.5" aria-hidden="true">
-                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400/80"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/80"></span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400/80"></span>
-                                </span>
-                                <span class="text-xs font-extrabold text-white/90 mr-1">معاينة جدول ذكي · يومان</span>
-                            </div>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#38BDF8]/15 border border-[#38BDF8]/35 text-[10px] font-black text-[#38BDF8]">
-                                <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-ping"></span>
-                                <span>نشط</span>
-                            </span>
-                        </div>
-
-                        {{-- Clean Vertical Timeline Cards --}}
-                        <div class="p-4 sm:p-6 space-y-4 relative">
-                            <div class="hidden sm:block absolute top-10 bottom-10 right-[2.35rem] w-px bg-gradient-to-b from-[#38BDF8]/70 via-[#06B6D4]/40 to-transparent pointer-events-none"></div>
-
-                            {{-- Day 1 --}}
-                            <div class="relative rounded-2xl p-4 sm:p-5 bg-white/7 border border-white/14 hover:border-[#38BDF8]/50 transition-colors">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                    <span class="inline-flex items-center gap-2 text-xs font-black text-[#38BDF8]">
-                                        <i class="fa-solid fa-mountain"></i>
-                                        <span>اليوم 1 · مسار القمم</span>
-                                    </span>
-                                    <span class="mg-badge mg-badge-cyan !py-1 !px-2.5 !text-[10px]">100% مكتمل</span>
-                                </div>
-                                <div class="flex items-start gap-3.5">
-                                    <span class="mg-icon-tile !w-11 !h-11 !text-base shrink-0"><i class="fa-solid fa-sun"></i></span>
-                                    <div class="min-w-0 grow">
-                                        <h4 class="font-black text-white text-sm sm:text-base mb-1.5">صعود فيفا وإقامة النزل الريفي</h4>
-                                        <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-sky-100/80">
-                                            <span class="px-2.5 py-0.5 rounded-lg bg-white/8 border border-white/10">08:00 صعود فيفا</span>
-                                            <span class="px-2.5 py-0.5 rounded-lg bg-white/8 border border-white/10">12:30 مأدبة الغداء</span>
-                                            <span class="px-2.5 py-0.5 rounded-lg bg-white/8 border border-white/10">04:00 مطل الريث</span>
-                                        </div>
-                                        <div class="mt-3 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                                            <div class="h-full w-full rounded-full bg-gradient-to-l from-[#38BDF8] to-[#06B6D4]"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {{-- Day 2 --}}
-                            <div class="relative rounded-2xl p-4 sm:p-5 bg-white/7 border border-white/14 hover:border-[#38BDF8]/50 transition-colors">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                    <span class="inline-flex items-center gap-2 text-xs font-black text-[#38BDF8]">
-                                        <i class="fa-solid fa-water"></i>
-                                        <span>اليوم 2 · جزر فرسان</span>
-                                    </span>
-                                    <span class="mg-badge !py-1 !px-2.5 !text-[10px]">تأكيد فوري</span>
-                                </div>
-                                <div class="flex items-start gap-3.5">
-                                    <span class="mg-icon-tile mg-icon-tile-dark !w-11 !h-11 !text-base shrink-0"><i class="fa-solid fa-ship"></i></span>
-                                    <div class="min-w-0 grow">
-                                        <h4 class="font-black text-white text-sm sm:text-base mb-1.5">إبحار فرسان وسفاري الشعاب</h4>
-                                        <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold text-sky-100/80">
-                                            <span class="px-2.5 py-0.5 rounded-lg bg-white/8 border border-white/10">07:00 انطلاق العبارة</span>
-                                            <span class="px-2.5 py-0.5 rounded-lg bg-white/8 border border-white/10">10:00 غوص الشواطئ</span>
-                                            <span class="px-2.5 py-0.5 rounded-lg bg-white/8 border border-white/10">05:00 غروب فرسان</span>
-                                        </div>
-                                        <div class="mt-3 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
-                                            <div class="h-full w-4/5 rounded-full bg-gradient-to-l from-[#38BDF8] to-[#0891B2]"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {{-- Bottom AI Status Bar --}}
-                        <div class="px-5 py-3 border-t border-white/12 bg-[#072430]/90 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-[#38BDF8]">
-                            <span class="inline-flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-[#38BDF8] animate-ping shrink-0"></span>
-                                <span>توليد ذكي وموازنة دقيقة بين القيادة والاسترخاء</span>
-                            </span>
-                            <span class="text-sky-200/60 font-mono">AI · JAZAN</span>
-                        </div>
-                    </div>
+                {{-- Sleek Control Strip below Cube --}}
+                <div class="mt-3 flex items-center gap-3 px-4 py-2 rounded-full bg-white/85 border border-[var(--doc-border-light)] shadow-[var(--doc-shadow-card)]">
+                    <button type="button" id="arCubeToggleBtn"
+                            class="w-9 h-9 rounded-full bg-[var(--color-deep)] text-[var(--color-aqua)] flex items-center justify-center text-xs cursor-pointer transition-transform active:scale-95"
+                            aria-label="إيقاف أو تشغيل الدوران التلقائي">
+                        <i id="arCubeToggleIcon" class="fa-solid fa-pause" aria-hidden="true"></i>
+                    </button>
+                    <span class="text-xs sm:text-sm font-bold text-[var(--color-deep)] inline-flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-rotate text-[var(--color-teal)]" aria-hidden="true"></i>
+                        <span>اسحب لتدوير المكعب 360°</span>
+                    </span>
+                    <span id="arCubeAngle" class="font-mono text-xs font-bold text-[var(--color-teal)] bg-[var(--color-mist)] px-2.5 py-1 rounded-full min-w-[46px] text-center">0°</span>
                 </div>
             </div>
         </div>
@@ -889,105 +1082,22 @@
 </section>
 
 {{-- ===================================================================
-     9. AR & 360° · cinematic viewfinder stage + structured features
-     =================================================================== --}}
-<section class="mg-section mg-bg-white !pt-6 sm:!pt-10 overflow-x-clip">
-    <div class="mg-orb mg-orb-cyan w-96 h-96 top-16 -right-24 opacity-45" data-speed="0.06"></div>
-    <div class="mg-wrap">
-        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {{-- Cinematic AR Viewport Stage (6 cols) --}}
-            <div class="lg:col-span-6 relative mg-reveal mg-reveal-right">
-                <div class="relative mx-auto max-w-xl h-[22rem] sm:h-[29rem] lg:h-[32rem]">
-                    {{-- Subtle orbiting ring --}}
-                    <div class="absolute -inset-2 sm:inset-0 rounded-full border border-dashed border-[#06B6D4]/30 mg-spin-slow pointer-events-none"></div>
-
-                    {{-- Primary Viewfinder Frame --}}
-                    <div class="absolute top-2 right-0 w-[86%] h-[82%] rounded-[2rem] overflow-hidden bg-[#072430] border border-[#06B6D4]/35 shadow-[0_32px_70px_-18px_rgba(7,36,48,0.45)]">
-                        <img src="/images/wadi_lajab.jpg" alt="وادي لجب" loading="lazy" class="w-full h-full object-cover mg-img-live">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#072430]/85 via-[#072430]/15 to-[#072430]/35"></div>
-                        <div class="mg-scanline"></div>
-
-                        {{-- Camera Viewfinder Corner Brackets --}}
-                        <span class="mg-ar-bracket top-4 right-4 border-t-2 border-r-2 rounded-tr-lg"></span>
-                        <span class="mg-ar-bracket top-4 left-4 border-t-2 border-l-2 rounded-tl-lg"></span>
-                        <span class="mg-ar-bracket bottom-4 right-4 border-b-2 border-r-2 rounded-br-lg"></span>
-                        <span class="mg-ar-bracket bottom-4 left-4 border-b-2 border-l-2 rounded-bl-lg"></span>
-
-                        {{-- Top Live HUD --}}
-                        <div class="absolute top-5 inset-x-6 flex items-center justify-between gap-2 z-10">
-                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#072430]/80 backdrop-blur-md border border-white/20 text-[11px] font-black text-white">
-                                <span class="w-2 h-2 rounded-full bg-[#38BDF8] mg-pulse"></span>
-                                <span>360° جولة حية</span>
-                            </span>
-                            <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#072430]/75 backdrop-blur-md border border-white/15 text-[10px] font-mono font-bold text-[#38BDF8]">AR LIVE</span>
-                        </div>
-
-                        {{-- Bottom Coordinates Strip --}}
-                        <div class="absolute bottom-5 right-6 z-10 text-right">
-                            <span class="block text-[10px] font-mono font-bold text-[#38BDF8]">17.59° N · 42.93° E</span>
-                            <span class="block text-sm sm:text-base font-black text-white drop-shadow">وادي لجب · مسح مكاني 3D</span>
-                        </div>
-                    </div>
-
-                    {{-- Docked Secondary PiP Preview Card --}}
-                    <div class="mg-float-b absolute bottom-0 left-0 w-[48%] sm:w-[46%] h-[42%] sm:h-[44%] rounded-[1.5rem] overflow-hidden bg-[#072430] border-2 border-[#072430] ring-1 ring-[#38BDF8]/40 shadow-[0_24px_50px_-10px_rgba(7,36,48,0.55)] z-10">
-                        <img src="/images/coastal_beach.jpg" alt="شاطئ جازان" loading="lazy" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#072430]/85 via-transparent to-transparent"></div>
-                        <div class="absolute bottom-2.5 inset-x-3 flex items-center justify-between gap-1 text-white">
-                            <span class="text-[10px] sm:text-xs font-black truncate">شاطئ جازان</span>
-                            <span class="px-1.5 py-0.5 rounded-md bg-[#38BDF8]/25 border border-[#38BDF8]/40 text-[9px] font-mono font-black text-[#38BDF8]">3D</span>
-                        </div>
-                    </div>
-
-                    {{-- Clean Top-Left Telemetry Badge --}}
-                    <div class="mg-float-a absolute top-6 left-2 sm:left-4 z-20 px-3.5 py-2 rounded-2xl bg-[#072430]/92 backdrop-blur-xl border border-[#38BDF8]/40 text-white shadow-xl flex items-center gap-2 text-[11px] font-black">
-                        <span class="w-6 h-6 rounded-lg bg-[#38BDF8]/20 text-[#38BDF8] flex items-center justify-center"><i class="fa-solid fa-cube text-xs"></i></span>
-                        <span>مجسم ثلاثي الأبعاد 3D</span>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Editorial Content & Structured 3-Feature Cards (6 cols) --}}
-            <div class="lg:col-span-6 text-right space-y-6 mg-reveal mg-reveal-left">
-                <span class="mg-eyebrow"><i class="fa-solid fa-vr-cardboard"></i> تقنيات المستقبل السياحي</span>
-                <h2 class="mg-title !leading-tight">الواقع المعزز (AR) والجولات الافتراضية <span class="mg-text-grad">360°</span></h2>
-                <p class="text-sm sm:text-base text-[#183746]/80 leading-[1.95]">عندما يصل السائح إلى قرية أو حصن أثري، يوجّه كاميرا الهاتف فتظهر مجسمات ومعلومات ثلاثية الأبعاد تحكي تاريخ الموقع وتفاصيل عمارته الأصيلة. كما يمكن للمسافر استكشاف الوجهات افتراضياً قبل بدء الرحلة.</p>
-
-                <div class="grid sm:grid-cols-3 gap-3.5 pt-2">
-                    @foreach([
-                        ['fa-street-view', 'جولات افتراضية 360°', 'معاينة بانورامية حية قبل الزيارة'],
-                        ['fa-cube', 'مجسمات تفاعلية', 'طبقات تاريخية ومعمارية ثلاثية الأبعاد'],
-                        ['fa-headphones', 'إرشاد صوتي مكاني', 'سرد قصصي تفاعلي في كل محطة'],
-                    ] as $arFeat)
-                        <div class="p-4 rounded-2xl bg-gradient-to-b from-white to-[#F4FAFC] border border-[#06B6D4]/20 shadow-[0_8px_24px_-12px_rgba(22,78,99,0.16)] hover:border-[#06B6D4]/55 hover:-translate-y-1 transition-all duration-300">
-                            <span class="mg-icon-tile !w-11 !h-11 !text-base mb-3"><i class="fa-solid {{ $arFeat[0] }}"></i></span>
-                            <h3 class="text-sm font-black text-[#164E63] mb-1">{{ $arFeat[1] }}</h3>
-                            <p class="text-xs text-[#183746]/70 leading-relaxed">{{ $arFeat[2] }}</p>
-                        </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-{{-- ===================================================================
-     10. FAQ · categorized independent two-column knowledge hub
+     7B. FAQ · dark spotlight open card + scenic island companion card
      =================================================================== --}}
 @php
     $faqs = [
-        ['cat' => 'planning',  'icon' => 'fa-compass',               'tag' => 'الوجهات والمسارات',    'q' => 'أين يذهب السائح في جازان؟', 'a' => 'تتنوع الخيارات بين شواطئ وجزر فرسان الفيروزية، قمم ومطلات جبال فيفا والداير وهروب، أودية وشلالات وادي لجب، وقرى التراث كقرية العشة. توفر منصة «مَطَلّ» مسارات متسلسلة تجمع كل منطقة في خطة واحدة.'],
-        ['cat' => 'planning',  'icon' => 'fa-location-dot',          'tag' => 'القرب الجغرافي',        'q' => 'ما أفضل الأماكن القريبة من بعضها؟', 'a' => 'تربط «مَطَلّ» المواقع المتجاورة جغرافياً تلقائياً؛ فمثلاً يربط "مسار الجبال والمطلات" قمم فيفا والداير ومطل الريث، بينما يربط "المسار الساحلي" كورنيش جازان بميناء رحلات فرسان وجزيرة أحبار.'],
-        ['cat' => 'planning',  'icon' => 'fa-wand-magic-sparkles',   'tag' => 'الذكاء الاصطناعي',      'q' => 'كيف يرتب رحلته ووقته دون تشتت؟', 'a' => 'عبر ميزة "مخطط الرحلات بالذكاء الاصطناعي (AI)" في مَطَلّ؛ يكفي تحديد عدد الأيام وطبيعة المسافرين (عائلة، شباب، أصدقاء) ليتم توليد جدول زمني يومي كامل بالمحطات وأوقات القيادة.'],
-        ['cat' => 'planning',  'icon' => 'fa-people-roof',           'tag' => 'العائلات والأطفال',      'q' => 'ما الأماكن والمسارات المناسبة للعائلات والأطفال؟', 'a' => '"المسار العائلي الترفيهي" والواجهات البحرية بكورنيش جازان الشمالي والجنوبي، إضافة للمنتجعات الريفية في فيفا المزودة بجلسات عائلية مريحة وخدمات متكاملة.'],
-        ['cat' => 'adventure', 'icon' => 'fa-person-hiking',         'tag' => 'المغامرات والطقس',      'q' => 'هل زيارة وادي لجب آمنة للجميع؟', 'a' => 'وادي لجب مناسب لمحبي المغامرات، وتؤكد المنصة على أهمية مرافقة مرشد محلي مرخص ومتابعة تنبيهات الطقس وتجنب الدخول أثناء هطول الأمطار وجريان السيول.'],
-        ['cat' => 'booking',   'icon' => 'fa-wallet',                'tag' => 'التكاليف والميزانية',    'q' => 'كم تكلفة الرحلة المتوقعة وكيف يحسب ميزانيته؟', 'a' => 'تتيح مَطَلّ حاسبة ميزانية تفاعلية فورية تحسب تكاليف الإقامة، النقل، رسوم الجولات البحرية، والأنشطة بحسب عدد الأفراد مع باقات اقتصادية وVIP.'],
-        ['cat' => 'adventure', 'icon' => 'fa-sun',                   'tag' => 'أفضل أوقات الزيارة',    'q' => 'ما أفضل وقت لزيارة جازان؟', 'a' => 'تعد الفترة من نوفمبر إلى إبريل الأروع للمناطق الساحلية وجزر فرسان لأجوائها المعتدلة، بينما تظل المرتفعات الجبلية (فيفا والداير) وجهة صيفية باردة عليلة طوال العام.'],
-        ['cat' => 'adventure', 'icon' => 'fa-car-side',              'tag' => 'المواصلات والتنقل',      'q' => 'كيف يتنقل السائح في المرتفعات والجبال؟', 'a' => 'يُفضل استخدام سيارات الدفع الرباعي في قمم فيفا والريث، وتوفر منصة مَطَلّ خدمة حجز سائقين محليين محترفين يعرفون تضاريس الطرق وأفضل المطلات السرية.'],
-        ['cat' => 'booking',   'icon' => 'fa-mug-hot',               'tag' => 'البن الخولاني والتسوق', 'q' => 'أين يجد أجود أنواع البن الخولاني الأصيل؟', 'a' => 'مباشرة من مزارع الداير وفيفا المعتمدة الشريكة في المنصة، أو عبر مهرجان البن الدولي السنوي، وتتيح «مَطَلّ» شراء محاصيل موثقة ومطابقة لمعايير الهيئة.'],
-        ['cat' => 'booking',   'icon' => 'fa-house-chimney-window',  'tag' => 'الفنادق والنزل',         'q' => 'هل توجد نزل ريفية وأكواخ معلقة للإقامة؟', 'a' => 'نعم، تضم جازان شبكة متنامية من النزل الريفية والأكواخ الخشبية ذات الإطلالات السحابية، بالإضافة إلى فنادق الواجهة البحرية المصنفة 5 نجوم في قلب المدينة.'],
-        ['cat' => 'booking',   'icon' => 'fa-credit-card',           'tag' => 'الحجوزات والدفع',       'q' => 'كيف يحجز السائح رحلاته وتجاربه في مَطَلّ؟', 'a' => 'بخطوات يسيرة: اختر المسار أو الوجهة، حدد تاريخ الزيارة وعدد الأفراد، وأتمم الحجز الآمن عبر وسائل الدفع المعتمدة (مدى، فيزا، ماستركارد، Apple Pay) مع تأكيد فوري عبر الرسائل.'],
-        ['cat' => 'partners',  'icon' => 'fa-handshake',             'tag' => 'الشراكات والانضمام',    'q' => 'كيف ينضم المرشدون والمزارعون لمنظومة مَطَلّ؟', 'a' => 'عبر بوابة "انضم كشريك"؛ يُسجل مقدم الخدمة (مرشد، صاحب نزل، صاحب مزرعة) بياناته وتراخيصه ليتم اعتماده وتدريبه وإدراج خدماته مباشرة أمام آلاف الزوار.'],
+        ['cat' => 'planning',  'icon' => 'fa-compass',              'tag' => 'الوجهات والمسارات',    'q' => 'أين يذهب السائح في جازان؟', 'a' => 'تتنوع الخيارات بين شواطئ وجزر فرسان الفيروزية، قمم ومطلات جبال فيفا والداير وهروب، أودية وشلالات وادي لجب، وقرى التراث كقرية العشة. توفر منصة «مَطَلّ» مسارات متسلسلة تجمع كل منطقة في خطة واحدة.'],
+        ['cat' => 'planning',  'icon' => 'fa-location-dot',         'tag' => 'القرب الجغرافي',        'q' => 'ما أفضل الأماكن القريبة من بعضها؟', 'a' => 'تربط «مَطَلّ» المواقع المتجاورة جغرافياً تلقائياً؛ فمثلاً يربط "مسار الجبال والمطلات" قمم فيفا والداير ومطل الريث، بينما يربط "المسار الساحلي" كورنيش جازان بميناء رحلات فرسان وجزيرة أحبار.'],
+        ['cat' => 'planning',  'icon' => 'fa-wand-magic-sparkles',  'tag' => 'الذكاء الاصطناعي',      'q' => 'كيف يرتب رحلته ووقته دون تشتت؟', 'a' => 'عبر ميزة "مخطط الرحلات بالذكاء الاصطناعي (AI)" في مَطَلّ؛ يكفي تحديد عدد الأيام وطبيعة المسافرين (عائلة، شباب، أصدقاء) ليتم توليد جدول زمني يومي كامل بالمحطات وأوقات القيادة.'],
+        ['cat' => 'planning',  'icon' => 'fa-people-roof',          'tag' => 'العائلات والأطفال',      'q' => 'ما الأماكن والمسارات المناسبة للعائلات والأطفال؟', 'a' => '"المسار العائلي الترفيهي" والواجهات البحرية بكورنيش جازان الشمالي والجنوبي، إضافة للمنتجعات الريفية في فيفا المزودة بجلسات عائلية مريحة وخدمات متكاملة.'],
+        ['cat' => 'adventure', 'icon' => 'fa-person-hiking',        'tag' => 'المغامرات والطقس',      'q' => 'هل زيارة وادي لجب آمنة للجميع؟', 'a' => 'وادي لجب مناسب لمحبي المغامرات، وتؤكد المنصة على أهمية مرافقة مرشد محلي مرخص ومتابعة تنبيهات الطقس وتجنب الدخول أثناء هطول الأمطار وجريان السيول.'],
+        ['cat' => 'booking',   'icon' => 'fa-wallet',               'tag' => 'التكاليف والميزانية',    'q' => 'كم تكلفة الرحلة المتوقعة وكيف يحسب ميزانيته؟', 'a' => 'تتيح مَطَلّ حاسبة ميزانية تفاعلية فورية تحسب تكاليف الإقامة، النقل، رسوم الجولات البحرية، والأنشطة بحسب عدد الأفراد مع باقات اقتصادية وVIP.'],
+        ['cat' => 'adventure', 'icon' => 'fa-sun',                  'tag' => 'أفضل أوقات الزيارة',    'q' => 'ما أفضل وقت لزيارة جازان؟', 'a' => 'تعد الفترة من نوفمبر إلى إبريل الأروع للمناطق الساحلية وجزر فرسان لأجوائها المعتدلة، بينما تظل المرتفعات الجبلية (فيفا والداير) وجهة صيفية باردة عليلة طوال العام.'],
+        ['cat' => 'adventure', 'icon' => 'fa-car-side',             'tag' => 'المواصلات والتنقل',      'q' => 'كيف يتنقل السائح في المرتفعات والجبال؟', 'a' => 'يُفضل استخدام سيارات الدفع الرباعي في قمم فيفا والريث، وتوفر منصة مَطَلّ خدمة حجز سائقين محليين محترفين يعرفون تضاريس الطرق وأفضل المطلات السرية.'],
+        ['cat' => 'booking',   'icon' => 'fa-mug-hot',              'tag' => 'البن الخولاني والتسوق', 'q' => 'أين يجد أجود أنواع البن الخولاني الأصيل؟', 'a' => 'مباشرة من مزارع الداير وفيفا المعتمدة الشريكة في المنصة، أو عبر مهرجان البن الدولي السنوي، وتتيح «مَطَلّ» شراء محاصيل موثقة ومطابقة لمعايير الهيئة.'],
+        ['cat' => 'booking',   'icon' => 'fa-house-chimney-window', 'tag' => 'الفنادق والنزل',         'q' => 'هل توجد نزل ريفية وأكواخ معلقة للإقامة؟', 'a' => 'نعم، تضم جازان شبكة متنامية من النزل الريفية والأكواخ الخشبية ذات الإطلالات السحابية، بالإضافة إلى فنادق الواجهة البحرية المصنفة 5 نجوم في قلب المدينة.'],
+        ['cat' => 'booking',   'icon' => 'fa-credit-card',          'tag' => 'الحجوزات والدفع',       'q' => 'كيف يحجز السائح رحلاته وتجاربه في مَطَلّ؟', 'a' => 'بخطوات يسيرة: اختر المسار أو الوجهة، حدد تاريخ الزيارة وعدد الأفراد، وأتمم الحجز الآمن عبر وسائل الدفع المعتمدة (مدى، فيزا، ماستركارد، Apple Pay) مع تأكيد فوري عبر الرسائل.'],
+        ['cat' => 'partners',  'icon' => 'fa-handshake',            'tag' => 'الشراكات والانضمام',    'q' => 'كيف ينضم المرشدون والمزارعون لمنظومة مَطَلّ؟', 'a' => 'عبر بوابة "انضم كشريك"؛ يُسجل مقدم الخدمة (مرشد، صاحب نزل، صاحب مزرعة) بياناته وتراخيصه ليتم اعتماده وتدريبه وإدراج خدماته مباشرة أمام آلاف الزوار.'],
     ];
     $faqTabs = [
         ['all', 'الكل', count($faqs)],
@@ -996,86 +1106,86 @@
         ['booking', 'الحجز والتكاليف', 4],
         ['partners', 'الشراكات', 1],
     ];
-    $faqRight = array_slice($faqs, 0, 6, true);
-    $faqLeft = array_slice($faqs, 6, 6, true);
 @endphp
-<section id="faqSection" class="mg-section mg-bg-light mg-grid-pattern">
-    <div class="mg-orb mg-orb-cyan w-96 h-96 -top-24 right-10" data-speed="0.08"></div>
-    <div class="mg-orb mg-orb-sky w-80 h-80 bottom-10 -left-16" data-speed="0.06"></div>
-    <div class="mg-wrap">
-        <x-mg.section-head eyebrow="إجابات وافية لتخطيط رحلتك في جازان" icon="fa-circle-question" title="أسئلة كل سائح... وإجابة واحدة"
-            text="رغم تنوع المقومات الطبيعية والتراثية في جازان، جمعنا لك إجابات دقيقة لأهم 12 تساؤلاً من خبراء منصة «مَطَلّ»:" />
+<section id="faqSection" class="doc-section doc-surface-sand-pure">
+    <div class="doc-container">
+        <x-mg.section-head
+            badge="إجابات وافية لتخطيط رحلتك في جازان"
+            icon="fa-circle-question"
+            title="أسئلة كل سائح... وإجابة واحدة"
+            subtitle="رغم تنوع المقومات الطبيعية والتراثية في جازان، جمعنا لك إجابات دقيقة لأهم 12 تساؤلاً من خبراء منصة «مَطَلّ»:" />
 
-        {{-- FAQ Filter Bar --}}
-        <div class="mg-reveal flex justify-center mb-7 sm:mb-9">
-            <div id="faqFilterBar" class="w-full sm:w-auto flex items-center sm:justify-center overflow-x-auto no-scrollbar gap-2 p-1.5 rounded-2xl sm:rounded-full bg-white/85 backdrop-blur-xl border border-[#06B6D4]/20 shadow-[0_8px_24px_-12px_rgba(22,78,99,0.18)]">
+        <div class="doc-reveal flex justify-center mb-8">
+            <div class="w-full sm:w-auto flex items-center sm:justify-center overflow-x-auto no-scrollbar gap-2 pb-2 sm:pb-0">
                 @foreach($faqTabs as $i => $ft)
-                    <button type="button" data-faq-filter="{{ $ft[0] }}" class="mg-faq-tab shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer {{ $i === 0 ? 'is-active' : '' }}">
+                    <button type="button" data-faq-filter="{{ $ft[0] }}"
+                            class="doc-filter-chip shrink-0 inline-flex items-center gap-2 cursor-pointer {{ $i === 0 ? 'is-active' : '' }}">
                         <span>{{ $ft[1] }}</span>
-                        <span class="mg-faq-count px-1.5 py-0.5 rounded-full text-[10px] font-mono">{{ $ft[2] }}</span>
+                        <span class="font-mono text-xs opacity-80">{{ $ft[2] }}</span>
                     </button>
                 @endforeach
             </div>
         </div>
 
-        {{-- Two Independent Vertical Columns (Prevents awkward empty gaps on open!) --}}
-        <div class="grid lg:grid-cols-2 gap-4 items-start" data-acc-single>
-            @foreach([$faqRight, $faqLeft] as $col)
-                <div class="flex flex-col gap-3.5">
-                    @foreach($col as $idx => $f)
-                        <div class="mg-acc faq-item mg-reveal rounded-2xl {{ $idx === 0 ? 'is-open' : '' }}" data-faq-cat="{{ $f['cat'] }}">
-                            <button type="button" class="mg-acc-trigger w-full flex items-center justify-between gap-3.5 p-4 sm:p-5 text-right cursor-pointer" aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}">
-                                <div class="flex items-center gap-3.5 min-w-0">
-                                    <span class="mg-icon-tile !w-11 !h-11 !text-base shrink-0"><i class="fa-solid {{ $f['icon'] }}"></i></span>
-                                    <div class="min-w-0">
-                                        <div class="flex items-center gap-2 mb-0.5">
-                                            <span class="font-mono text-[10px] font-black text-[#0891B2]/65">{{ str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) }}</span>
-                                            <span class="text-[11px] font-black text-[#06B6D4]">{{ $f['tag'] }}</span>
-                                        </div>
-                                        <span class="block font-black text-[#164E63] text-sm sm:text-[0.98rem] leading-snug">{{ $f['q'] }}</span>
-                                    </div>
-                                </div>
-                                <span class="mg-acc-chev w-9 h-9 shrink-0 rounded-full bg-[#E0F2FE] text-[#164E63] flex items-center justify-center"><i class="fa-solid fa-chevron-down text-xs"></i></span>
-                            </button>
-                            <div class="mg-acc-body">
-                                <div>
-                                    <div class="mx-4 sm:mx-5 mb-4 sm:mb-5 pt-3.5 pr-4 border-t border-[#06B6D4]/15 border-r-2 border-r-[#06B6D4]/55">
-                                        <p class="text-sm leading-[1.95] text-[#183746]/82">{{ $f['a'] }}</p>
-                                    </div>
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+            {{-- Accordion Column (8 cols) --}}
+            <div class="lg:col-span-8 flex flex-col gap-3.5" data-acc-single>
+                @foreach($faqs as $idx => $f)
+                    <div class="mg-acc doc-faq-item faq-item doc-reveal {{ $idx === 0 ? 'is-open' : '' }}" data-faq-cat="{{ $f['cat'] }}">
+                        <button type="button" class="mg-acc-trigger w-full min-h-[68px] flex items-center justify-between gap-4 p-5 text-right cursor-pointer" aria-expanded="{{ $idx === 0 ? 'true' : 'false' }}">
+                            <div class="flex items-center gap-4 min-w-0">
+                                <span class="doc-faq-icon w-11 h-11 rounded-full flex items-center justify-center text-base shrink-0">
+                                    <i class="fa-solid {{ $f['icon'] }}" aria-hidden="true"></i>
+                                </span>
+                                <div class="min-w-0">
+                                    <span class="doc-faq-tag block text-sm font-bold mb-0.5">{{ $f['tag'] }}</span>
+                                    <span class="doc-faq-q block text-base sm:text-lg font-bold font-heading leading-snug">{{ $f['q'] }}</span>
                                 </div>
                             </div>
+                            <span class="mg-acc-chev w-10 h-10 shrink-0 rounded-full bg-[var(--color-mist)] text-[var(--color-deep)] flex items-center justify-center">
+                                <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
+                            </span>
+                        </button>
+                        <div class="mg-acc-body">
+                            <div>
+                                <p class="doc-faq-a px-5 pb-5 pt-4 mx-5 border-t text-base leading-[1.75]">{{ $f['a'] }}</p>
+                            </div>
                         </div>
-                    @endforeach
-                </div>
-            @endforeach
-        </div>
-
-        {{-- Compact Help Footer Strip --}}
-        <div class="mg-reveal mt-8 sm:mt-10 rounded-2xl bg-white/85 backdrop-blur-xl border border-[#06B6D4]/20 shadow-[0_10px_28px_-14px_rgba(22,78,99,0.2)] px-5 py-4 sm:px-7 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 text-center sm:text-right flex-col sm:flex-row">
-                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#06B6D4] to-[#164E63] text-white flex items-center justify-center text-base shadow-md shrink-0"><i class="fa-solid fa-headset"></i></span>
-                <div>
-                    <h4 class="font-black text-[#164E63] text-sm sm:text-base">لديك سؤال آخر حول رحلتك إلى جازان؟</h4>
-                    <p class="text-xs text-[#183746]/70">فريق «مَطَلّ» مستعد لمساعدتك في تصميم مسارك المثالي والإجابة عن استفساراتك.</p>
-                </div>
+                    </div>
+                @endforeach
             </div>
-            <a href="{{ route('contact') }}" class="mg-btn-dark w-full sm:w-auto !py-2.5 !px-6 !text-xs sm:!text-sm shrink-0">
-                <span>تواصل معنا</span>
-                <i class="fa-solid fa-arrow-left text-xs"></i>
-            </a>
+
+            {{-- Scenic Island Companion Card (4 cols, matches mockup #2!) --}}
+            <aside class="lg:col-span-4 lg:sticky lg:top-28 doc-reveal">
+                <div class="doc-media rounded-[24px] h-[440px] lg:h-[520px] shadow-[var(--doc-shadow-card-dark)] relative">
+                    <img src="/images/farasan_paradise_hd.jpg" alt="جزر فرسان" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                    <div class="doc-scrim"></div>
+                    <div class="absolute inset-x-0 bottom-0 p-7 text-center z-10">
+                        <span class="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--color-gold)] mb-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)]" aria-hidden="true"></span>
+                            <span>جازان</span>
+                        </span>
+                        <h3 class="text-2xl font-bold text-[var(--color-mist)] font-heading leading-snug mb-5">اكتشف جازان<br>من أعاليها إلى سواحلها</h3>
+                        <a href="{{ route('booking.create') }}" class="doc-btn-gold w-full">
+                            <span>ابدأ رحلتك الآن</span>
+                            <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </aside>
         </div>
     </div>
 </section>
 
 {{-- ===================================================================
-     11. IMPACT + PARTNERS + CINEMATIC PARTNER CTA
+     8. IMPACT · dark atmospheric band + 4 PHOTO-TOPPED dark cards
      =================================================================== --}}
 @php
     $impact = [
-        ['n' => '01', 'accent' => 'from-[#06B6D4] to-[#38BDF8]', 'tile' => '',                      'icon' => 'fa-suitcase-rolling', 'tag' => 'المستفيد الأول',    'title' => 'للسائح',          'foot' => 'استكشاف آمن وموثوق',   'items' => ['سهولة التخطيط وتوفير الوقت', 'معلومات دقيقة وموثوقة', 'اكتشاف مواقع مميزة وغير شائعة', 'حجز موثوق ومسارات واضحة']],
-        ['n' => '02', 'accent' => 'from-[#164E63] to-[#0891B2]', 'tile' => 'mg-icon-tile-dark',     'icon' => 'fa-chart-line',       'tag' => 'قطاع الأعمال',      'title' => 'للمستثمر',        'foot' => 'تدفق عملاء مستمر',     'items' => ['وصول مباشر لشريحة سياح مهتمة', 'تسويق مستمر للمرافق والخدمات', 'إدارة الحجوزات بسلاسة واحترافية', 'إحصاءات تدعم توسع المشاريع']],
-        ['n' => '03', 'accent' => 'from-[#10B981] to-[#06B6D4]', 'tile' => 'mg-icon-tile-emerald',  'icon' => 'fa-people-group',     'tag' => 'التنمية المستدامة', 'title' => 'للمجتمع المحلي',  'foot' => 'تمكين اقتصادي محلي',   'items' => ['فرص عمل للمرشدين والسائقين', 'دخل إضافي مستدام للأسر المنتجة', 'تسويق منتجات البن والعسل', 'إشراك أهالي القرى كشركاء تنمية']],
-        ['n' => '04', 'accent' => 'from-[#0284C7] to-[#164E63]', 'tile' => 'mg-icon-tile-sky',      'icon' => 'fa-landmark-flag',    'tag' => 'الرؤية الوطنية',    'title' => 'للمنطقة',         'foot' => 'تحقيق رؤية 2030',      'items' => ['زيادة التدفق والحركة السياحية', 'توزيع الزوار على جميع المحافظات', 'إطالة مدة إقامة السائح في جازان', 'إبراز جازان كوجهة طوال العام']],
+        ['img' => '/images/al_dharb_viewpoint.jpg',   'icon' => 'fa-suitcase-rolling', 'title' => 'للسائح',         'foot' => 'استكشاف آمن وموثوق', 'items' => ['سهولة التخطيط وتوفير الوقت', 'معلومات دقيقة وموثوقة', 'اكتشاف مواقع مميزة وغير شائعة', 'حجز موثوق ومسارات واضحة']],
+        ['img' => '/images/coffee_terraces_hd.jpg',   'icon' => 'fa-chart-line',       'title' => 'للمستثمر',       'foot' => 'تدفق عملاء مستمر',   'items' => ['وصول مباشر لشريحة سياح مهتمة', 'تسويق مستمر للمرافق والخدمات', 'إدارة الحجوزات بسلاسة واحترافية', 'إحصاءات تدعم توسع المشاريع']],
+        ['img' => '/images/farasan_paradise_hd.jpg',  'icon' => 'fa-people-group',     'title' => 'للمجتمع المحلي', 'foot' => 'تمكين اقتصادي محلي', 'items' => ['فرص عمل للمرشدين والسائقين', 'دخل إضافي مستدام للأسر المنتجة', 'تسويق منتجات البن والعسل', 'إشراك أهالي القرى كشركاء تنمية']],
+        ['img' => '/images/mountain_viewpoints_hd.jpg','icon' => 'fa-landmark-flag',   'title' => 'للمنطقة',        'foot' => 'تحقيق رؤية 2030',    'items' => ['زيادة التدفق والحركة السياحية', 'توزيع الزوار على جميع المحافظات', 'إطالة مدة إقامة السائح في جازان', 'إبراز جازان كوجهة طوال العام']],
     ];
     $govs = [
         ['fa-landmark', 'وزارة السياحة', 'شريك استراتيجي'],
@@ -1094,128 +1204,106 @@
         ['title' => 'الحرفيون',            'desc' => 'فخار ونسج وعمارة حجرية',       'icon' => 'fa-hammer'],
     ];
 @endphp
-<section id="impactSection" class="mg-section mg-bg-white">
-    <div class="mg-orb mg-orb-cyan w-96 h-96 top-10 -right-24 opacity-50" data-speed="0.08"></div>
-    <div class="mg-orb mg-orb-sky w-80 h-80 bottom-20 -left-24 opacity-50" data-speed="0.06"></div>
-    <div class="mg-wrap">
-        {{-- Part A: Equal-Height Architectural 4-Pillar Grid --}}
-        <x-mg.section-head eyebrow="منظومة الأثر والتنمية المستدامة" icon="fa-seedling" title="الأثر المتوقع على سياحة جازان"
-            text="قيمة مضافة وحراك تنموي متسلسل يربط رحلة السائح باقتصاد المستثمر وتمكين المجتمع المحلي." />
+<section id="impactSection" class="doc-section doc-scenic-section">
+    <img src="/images/mountain_terraces.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="doc-scenic-bg opacity-20">
+    <div class="doc-scenic-scrim"></div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch mb-20 sm:mb-24" data-stagger="0.1">
+    <div class="doc-container">
+        <div class="doc-reveal text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+            <span class="doc-badge mb-4"><span class="doc-badge-dot" aria-hidden="true"></span><span>منظومة الأثر والتنمية المستدامة</span></span>
+            <h2 class="doc-heading !text-[var(--color-mist)]">الأثر المتوقع على سياحة جازان</h2>
+            <p class="doc-subtitle mx-auto mt-4 !text-[var(--doc-ink-light-muted)]">قيمة مضافة وحراك تنموي متسلسل يربط رحلة السائح باقتصاد المستثمر وتمكين المجتمع المحلي.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch" data-stagger="0.08">
             @foreach($impact as $im)
-                <article class="mg-pillar-card mg-reveal group rounded-[1.75rem] p-6 sm:p-7 flex flex-col hover:-translate-y-1.5">
-                    {{-- Precision Top Accent Bar --}}
-                    <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-l {{ $im['accent'] }}"></div>
-
-                    {{-- Header Row --}}
-                    <div class="flex items-start justify-between gap-3 mb-5">
-                        <span class="mg-icon-tile mg-pop {{ $im['tile'] }} shrink-0"><i class="fa-solid {{ $im['icon'] }}"></i></span>
-                        <span class="font-mono text-3xl font-black leading-none text-[#164E63]/10 group-hover:text-[#06B6D4]/25 transition-colors select-none">{{ $im['n'] }}</span>
-                    </div>
-
-                    <div class="mb-5 pb-4 border-b border-[#06B6D4]/12">
-                        <span class="inline-block text-[11px] font-black text-[#0891B2] mb-1">{{ $im['tag'] }}</span>
-                        <h3 class="text-xl sm:text-2xl font-black text-[#164E63]">{{ $im['title'] }}</h3>
-                    </div>
-
-                    {{-- Checklist --}}
-                    <ul class="space-y-3 text-sm text-[#183746]/82 grow">
-                        @foreach($im['items'] as $it)
-                            <li class="flex items-start gap-2.5 leading-relaxed">
-                                <span class="w-4 h-4 rounded-full bg-[#06B6D4]/12 text-[#0891B2] flex items-center justify-center shrink-0 mt-1 text-[9px]"><i class="fa-solid fa-check"></i></span>
-                                <span>{{ $it }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
-
-                    {{-- Pinned Uniform Footer --}}
-                    <div class="mt-6 pt-4 border-t border-[#06B6D4]/15 flex items-center justify-between text-xs font-black text-[#164E63]">
-                        <span>{{ $im['foot'] }}</span>
-                        <span class="w-7 h-7 rounded-full bg-[#E0F2FE] text-[#0891B2] flex items-center justify-center transition-all group-hover:bg-[#06B6D4] group-hover:text-white">
-                            <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                <article class="doc-card-glass doc-reveal overflow-hidden flex flex-col">
+                    {{-- Scenic Top Photo fading into dark card body --}}
+                    <div class="relative h-44 overflow-hidden shrink-0">
+                        <img src="{{ $im['img'] }}" alt="{{ $im['title'] }}" loading="lazy" decoding="async" class="w-full h-full object-cover">
+                        <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(6,32,43,0.12) 0%, rgba(6,32,43,0.92) 100%);"></div>
+                        <span class="absolute bottom-4 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:start-6 w-11 h-11 rounded-full bg-[var(--color-night)] border border-[var(--color-gold)]/60 text-[var(--color-gold)] flex items-center justify-center text-base shadow-lg">
+                            <i class="fa-solid {{ $im['icon'] }}" aria-hidden="true"></i>
                         </span>
+                    </div>
+
+                    <div class="p-6 pt-4 flex flex-col grow text-right">
+                        <h3 class="text-2xl font-bold text-[var(--color-mist)] font-heading mb-4">{{ $im['title'] }}</h3>
+                        <ul class="space-y-2.5 text-base text-[var(--doc-ink-light-muted)] grow">
+                            @foreach($im['items'] as $it)
+                                <li class="flex items-start gap-2.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-[var(--color-gold)] mt-2.5 shrink-0" aria-hidden="true"></span>
+                                    <span>{{ $it }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                        <div class="mt-6 pt-4 border-t border-white/12 text-sm font-bold text-[var(--color-aqua)] flex items-center justify-between">
+                            <span>{{ $im['foot'] }}</span>
+                            <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                        </div>
                     </div>
                 </article>
             @endforeach
         </div>
+    </div>
+</section>
 
-        {{-- Subtle Section Divider --}}
-        <div class="flex items-center gap-4 mb-14 sm:mb-16 mg-reveal" aria-hidden="true">
-            <div class="h-px grow bg-gradient-to-l from-[#06B6D4]/30 to-transparent"></div>
-            <span class="w-2.5 h-2.5 rounded-sm rotate-45 bg-[#06B6D4]/50"></span>
-            <div class="h-px grow bg-gradient-to-r from-[#06B6D4]/30 to-transparent"></div>
-        </div>
+{{-- ===================================================================
+     9. PARTNERS + SCENIC PARTNER INVITATION BANNER (warm sand)
+     =================================================================== --}}
+<section id="partnersSection" class="doc-section doc-surface-sand">
+    <div class="doc-container">
+        <x-mg.section-head
+            badge="الجهات الحكومية والمنظومة الاستراتيجية"
+            icon="fa-building-columns"
+            title="شركاؤنا" />
 
-        {{-- Part B: Two-Tier Partners Showcase --}}
-        <div class="text-center mb-10 mg-reveal">
-            <span class="mg-eyebrow"><i class="fa-solid fa-building-columns"></i> الجهات الحكومية والمنظومة الاستراتيجية</span>
-            <h3 class="mg-title mt-4 !text-3xl sm:!text-4xl">شركاؤنا</h3>
-            <div class="mg-divider"></div>
-        </div>
-
-        {{-- Tier 1: Government & Strategic Entities --}}
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4 items-stretch mb-10 sm:mb-12" data-stagger="0.07">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 items-stretch mb-10" data-stagger="0.06">
             @foreach($govs as $g)
-                <div class="mg-gov-card mg-reveal group rounded-2xl p-4 sm:p-6 flex {{ $loop->last ? 'col-span-2 sm:col-span-1 flex-row sm:flex-col items-center justify-center gap-4 sm:gap-0 text-right sm:text-center' : 'flex-col items-center text-center' }}">
-                    <span class="mg-icon-tile mg-icon-tile-dark !w-12 !h-12 !text-lg sm:!w-14 sm:!h-14 sm:!text-xl sm:mb-4 shrink-0"><i class="fa-solid {{ $g[0] }}"></i></span>
+                <div class="doc-card doc-reveal p-5 text-center flex {{ $loop->last ? 'col-span-2 sm:col-span-1 flex-row sm:flex-col items-center justify-center gap-4 sm:gap-3 text-right sm:text-center' : 'flex-col items-center justify-center gap-3' }}">
+                    <span class="w-12 h-12 rounded-full bg-[var(--color-deep)] text-[var(--color-aqua)] flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid {{ $g[0] }}" aria-hidden="true"></i>
+                    </span>
                     <div>
-                        <div class="font-black text-[#164E63] text-sm leading-snug">{{ $g[1] }}</div>
-                        <span class="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#E0F2FE]/85 text-[#0891B2] text-[10px] font-black border border-[#06B6D4]/20">{{ $g[2] }}</span>
+                        <div class="font-bold text-[var(--color-deep)] text-base leading-snug">{{ $g[1] }}</div>
+                        <div class="text-sm text-[var(--color-teal)] font-bold mt-1">{{ $g[2] }}</div>
                     </div>
                 </div>
             @endforeach
         </div>
 
-        {{-- Tier 2: Field Partners Marquee --}}
-        <div class="mb-12 sm:mb-16">
-            <div class="flex items-center justify-center gap-3 mb-5 mg-reveal">
-                <span class="h-px w-10 bg-[#06B6D4]/30"></span>
-                <span class="text-xs font-black text-[#0891B2] tracking-wide">شركاء الميدان والتجارب المحلية</span>
-                <span class="h-px w-10 bg-[#06B6D4]/30"></span>
-            </div>
-
-            <div class="mg-marquee" dir="rtl">
-                <div class="mg-marquee-track py-2">
-                    @foreach([false, true] as $dup)
-                        @foreach($fieldPartners as $fp)
-                            <div class="partner-card group flex items-center gap-3.5 min-w-[16.5rem] px-4 py-3.5 rounded-2xl bg-white border border-[#06B6D4]/18 shadow-[0_6px_18px_-10px_rgba(22,78,99,0.16)] hover:border-[#06B6D4]/60 hover:-translate-y-1 hover:shadow-lg transition-all duration-300" @if($dup) aria-hidden="true" @endif>
-                                <span class="mg-icon-tile !w-11 !h-11 !text-base shrink-0"><i class="fa-solid {{ $fp['icon'] }}"></i></span>
-                                <div class="text-right min-w-0">
-                                    <h5 class="font-black text-[#164E63] text-sm truncate">{{ $fp['title'] }}</h5>
-                                    <p class="text-[11px] text-[#183746]/70 truncate">{{ $fp['desc'] }}</p>
-                                </div>
+        <div class="mg-marquee mb-16" dir="rtl">
+            <div class="mg-marquee-track py-2">
+                @foreach([false, true] as $dup)
+                    @foreach($fieldPartners as $fp)
+                        <div class="doc-card flex items-center gap-4 min-w-[270px] px-5 py-4" @if($dup) aria-hidden="true" @endif>
+                            <span class="w-11 h-11 rounded-full bg-[var(--color-mist)] text-[var(--color-teal)] flex items-center justify-center text-base shrink-0">
+                                <i class="fa-solid {{ $fp['icon'] }}" aria-hidden="true"></i>
+                            </span>
+                            <div class="text-right min-w-0">
+                                <h5 class="font-bold text-[var(--color-deep)] text-base truncate">{{ $fp['title'] }}</h5>
+                                <p class="text-sm text-[var(--doc-ink-muted)] truncate">{{ $fp['desc'] }}</p>
                             </div>
-                        @endforeach
+                        </div>
                     @endforeach
-                </div>
+                @endforeach
             </div>
         </div>
 
-        {{-- Part C: Cinematic Partner Invitation Finale Banner --}}
-        <div class="relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem] border border-[#38BDF8]/30 shadow-[0_32px_80px_-20px_rgba(7,36,48,0.55)] mg-reveal mg-reveal-scale bg-[#072430]">
-            {{-- Subtle Scenic Background Photo --}}
-            <div class="absolute inset-0 bg-cover bg-center opacity-25 pointer-events-none" style="background-image: url('/images/coffee_terraces.jpg');"></div>
-            <div class="absolute inset-0 bg-gradient-to-l from-[#072430]/96 via-[#0e3b4d]/90 to-[#164E63]/82 pointer-events-none"></div>
-            <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(rgba(56,189,248,0.6) 1px, transparent 1px); background-size: 24px 24px;"></div>
-            <div class="mg-orb mg-orb-sky w-72 h-72 -top-24 -left-12 opacity-60"></div>
-
-            <div class="relative z-10 p-7 sm:p-11 lg:p-14 flex flex-col lg:flex-row items-center justify-between gap-7 lg:gap-10 text-white">
-                <div class="text-center lg:text-right space-y-4 max-w-2xl">
-                    <span class="mg-badge mg-badge-cyan"><i class="fa-solid fa-handshake"></i> دعوة انضمام للشركاء</span>
-                    <h4 class="text-2xl sm:text-3xl font-black leading-snug">هل أنت صاحب مزرعة، نزل ريفي، أو مرشد سياحي في جازان؟</h4>
-                    <p class="text-sm sm:text-base text-sky-100/85 leading-[1.85]">انضم إلى شبكة شركاء «مَطَلّ» المعتمدة، وسوّق خدماتك وتجاربك مباشرة لآلاف السياح والزوار بكل موثوقية واحترافية.</p>
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1 text-xs font-bold text-sky-100/90">
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-circle-check text-[#38BDF8]"></i> تسجيل سريع وموثوق</span>
-                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15"><i class="fa-solid fa-users text-[#38BDF8]"></i> وصول لآلاف الزوار</span>
-                    </div>
+        {{-- Scenic Mountain Partner Invitation Banner (matches mockup!) --}}
+        <div class="doc-scenic-section doc-reveal rounded-[24px] overflow-hidden border border-[var(--doc-border-dark)] shadow-[var(--doc-shadow-card-dark)]">
+            <img src="/images/coffee_terraces_hd.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="doc-scenic-bg opacity-45">
+            <div class="doc-scenic-scrim"></div>
+            <div class="relative z-10 p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-right">
+                <div class="space-y-3 max-w-2xl">
+                    <span class="doc-badge"><span class="doc-badge-dot" aria-hidden="true"></span><span>دعوة انضمام للشركاء</span></span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-[var(--color-mist)] font-heading leading-snug">هل أنت صاحب مزرعة، نزل ريفي، أو مرشد سياحي في جازان؟</h3>
+                    <p class="text-base text-[var(--doc-ink-light-muted)] leading-[1.7]">انضم إلى شبكة شركاء «مَطَلّ» المعتمدة، وسوّق خدماتك وتجاربك مباشرة لآلاف السياح والزوار بكل موثوقية واحترافية.</p>
                 </div>
-                <div class="w-full sm:w-auto shrink-0">
-                    <a href="{{ route('about') }}#contact" class="mg-btn w-full sm:w-auto !py-4 !px-9 !text-sm sm:!text-base" data-magnetic>
-                        <span>انضم كشريك الآن</span>
-                        <i class="fa-solid fa-arrow-left text-xs"></i>
-                    </a>
-                </div>
+                <a href="{{ route('about') }}#contact" class="doc-btn-gold w-full sm:w-auto shrink-0">
+                    <span>انضم كشريك الآن</span>
+                    <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                </a>
             </div>
         </div>
     </div>
@@ -1226,10 +1314,21 @@
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // ---------- 1. Expanding Category Panels ----------
+        const catPanels = document.querySelectorAll('[data-cat-panel]');
+        catPanels.forEach(panel => {
+            const activate = () => {
+                catPanels.forEach(p => p.classList.remove('is-active'));
+                panel.classList.add('is-active');
+            };
+            panel.addEventListener('mouseenter', activate);
+            panel.addEventListener('focus', activate);
+        });
 
-        // ---------- A. Journey stations (Timeline + Dots + Progress + Touch Swipe) ----------
+        // ---------- 2. 7-Stop Journey Storyboard ----------
         const stations = @json($stations);
         const btns = document.querySelectorAll('[data-station]');
+        const imgs = document.querySelectorAll('[data-station-img]');
         const dots = document.querySelectorAll('[data-station-dot]');
         const card = document.getElementById('stCard');
         const $ = id => document.getElementById(id);
@@ -1238,71 +1337,63 @@
         function setStation(i, scrollNode = false) {
             cur = (i + stations.length) % stations.length;
             const d = stations[cur];
-            const pct = stations.length > 1 ? (cur / (stations.length - 1)) * 100 : 100;
-            const stepPct = ((cur + 1) / stations.length) * 100;
+            const ratio = stations.length > 1 ? cur / (stations.length - 1) : 1;
+            const stepRatio = (cur + 1) / stations.length;
 
             btns.forEach((b, k) => {
                 b.classList.toggle('is-active', k === cur);
                 b.classList.toggle('is-passed', k <= cur);
                 b.setAttribute('aria-pressed', k === cur ? 'true' : 'false');
             });
+            imgs.forEach((img, k) => {
+                img.classList.toggle('opacity-100', k === cur);
+                img.classList.toggle('opacity-0', k !== cur);
+                img.classList.toggle('pointer-events-none', k !== cur);
+            });
             dots.forEach((x, k) => {
-                x.className = 'st-dot h-2 rounded-full transition-all duration-300 cursor-pointer ' + (k === cur ? 'w-8 bg-[#38BDF8]' : 'w-2 bg-white/25 hover:bg-white/50');
+                x.className = 'st-dot h-2 rounded-full transition-all duration-300 cursor-pointer ' + (k === cur ? 'w-7 bg-[var(--color-gold)]' : 'w-2 bg-white/30');
             });
 
             if (scrollNode && btns[cur] && window.innerWidth < 1024) {
                 btns[cur].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
             }
 
-            const track = $('stTrackProgress');
-            if (track) track.style.width = `${pct.toFixed(1)}%`;
-            const headerProg = $('stHeaderProgress');
-            if (headerProg) headerProg.style.width = `${stepPct.toFixed(1)}%`;
-            const headerStep = $('stHeaderStep');
-            if (headerStep) headerStep.textContent = '0' + d.step;
-
-            const img = $('stImg');
-            if (img) { img.style.opacity = 0; setTimeout(() => { img.src = d.image; img.alt = d.title; img.style.opacity = 1; }, 180); }
-            $('stNum').textContent = '0' + d.step;
-            $('stTag').textContent = d.tag;
-            $('stTime').textContent = d.time;
+            if ($('stTrackProgress')) $('stTrackProgress').style.transform = `scaleX(${ratio.toFixed(3)})`;
+            if ($('stHeaderProgress')) $('stHeaderProgress').style.transform = `scaleX(${stepRatio.toFixed(3)})`;
+            if ($('stHeaderStep')) $('stHeaderStep').textContent = '0' + d.step;
+            if ($('stNum')) $('stNum').textContent = '0' + d.step;
+            if ($('stTag')) $('stTag').textContent = d.tag;
+            if ($('stTime')) $('stTime').textContent = d.time;
             if ($('stStatTime')) $('stStatTime').textContent = d.time;
             if ($('stStatTag')) $('stStatTag').textContent = d.tag;
-            $('stBadge').textContent = 'المحطة ' + d.step + ' من ' + stations.length + ' · مسار جبال جازان';
-            $('stIcon').className = 'fa-solid ' + d.icon;
-            $('stElev').textContent = d.elevation;
-            $('stTitle').textContent = d.title;
-            $('stSub').textContent = d.subtitle;
-            $('stDesc').textContent = d.desc;
-
-            if (card) {
-                card.style.transform = 'perspective(1200px) rotateY(-2.5deg) scale(.992)';
-                setTimeout(() => { card.style.transform = ''; }, 260);
-            }
+            if ($('stBadge')) $('stBadge').textContent = 'المحطة ' + d.step + ' من ' + stations.length + ' · مسار جبال جازان';
+            if ($('stIcon')) $('stIcon').className = 'fa-solid ' + d.icon;
+            if ($('stElev')) $('stElev').textContent = d.elevation;
+            if ($('stTitle')) $('stTitle').textContent = d.title;
+            if ($('stSub')) $('stSub').textContent = d.subtitle;
+            if ($('stDesc')) $('stDesc').textContent = d.desc;
         }
+
         btns.forEach((b, k) => b.addEventListener('click', () => setStation(k, true)));
         dots.forEach((x, k) => x.addEventListener('click', () => setStation(k, true)));
-        const prev = $('stPrev'), next = $('stNext');
-        if (prev) prev.addEventListener('click', () => setStation(cur - 1, true));
-        if (next) next.addEventListener('click', () => setStation(cur + 1, true));
+        if ($('stPrev')) $('stPrev').addEventListener('click', () => setStation(cur - 1, true));
+        if ($('stNext')) $('stNext').addEventListener('click', () => setStation(cur + 1, true));
 
-        // Mobile touch swipe on station card
         if (card) {
-            let stTouchStartX = 0;
-            card.addEventListener('touchstart', e => { stTouchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            let startX = 0;
+            card.addEventListener('touchstart', e => { startX = e.changedTouches[0].screenX; }, { passive: true });
             card.addEventListener('touchend', e => {
-                const diff = e.changedTouches[0].screenX - stTouchStartX;
-                if (Math.abs(diff) > 50) {
+                const diff = e.changedTouches[0].screenX - startX;
+                if (Math.abs(diff) > 48) {
                     setStation(diff > 0 ? cur - 1 : cur + 1, true);
                 }
             }, { passive: true });
         }
 
-        // Arrow keys work only while the journey section is on screen
         const journey = $('journey');
         let journeyVisible = false;
         if (journey && 'IntersectionObserver' in window) {
-            new IntersectionObserver(es => { journeyVisible = es[0].isIntersecting; }, { threshold: 0.35 }).observe(journey);
+            new IntersectionObserver(es => { journeyVisible = es[0].isIntersecting; }, { threshold: 0.3 }).observe(journey);
         }
         document.addEventListener('keydown', e => {
             if (!journeyVisible) return;
@@ -1310,34 +1401,45 @@
             if (e.key === 'ArrowLeft') setStation(cur + 1, true);
         });
 
-        // ---------- B. Home Leaflet map with category filter + live sidebar ----------
-        const mapEl = document.getElementById('homeInteractiveMap');
+        // ---------- 3. Smart Tourism Map (Dark Oceanic Tiles + Real Thumbnails + Mobile Sheet) ----------
+        const sheet = $('mapBottomSheet');
+        const sheetToggle = $('mapSheetToggle');
+        const sheetChev = $('mapSheetChev');
+        if (sheet && sheetToggle) {
+            sheetToggle.addEventListener('click', () => {
+                const collapsed = sheet.classList.toggle('is-collapsed');
+                sheetToggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+                if (sheetChev) sheetChev.classList.toggle('rotate-180', collapsed);
+            });
+        }
+
+        const mapEl = $('homeInteractiveMap');
         if (mapEl && typeof L !== 'undefined') {
             const defaultCenter = [17.15, 42.85];
             const defaultZoom = 9;
             const map = L.map('homeInteractiveMap', { center: defaultCenter, zoom: defaultZoom, scrollWheelZoom: false, zoomControl: false });
             L.control.zoom({ position: 'bottomleft' }).addTo(map);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 18, attribution: '© OpenStreetMap | منصة مَطَلّ'
+                maxZoom: 18,
+                attribution: '© OpenStreetMap | منصة مَطَلّ'
             }).addTo(map);
             setTimeout(() => map.invalidateSize(), 200);
             window.addEventListener('resize', () => map.invalidateSize(), { passive: true });
 
             const layer = L.layerGroup().addTo(map);
             let points = [];
-            let markerMap = new Map();
             const colors = {
-                'mountains-and-viewpoints': '#164E63',
-                'sea-and-islands': '#06B6D4',
-                'adventures-and-valleys': '#38BDF8',
-                'coffee-and-farms': '#0e3b4d',
-                'heritage-and-forts': '#D97706'
+                'mountains-and-viewpoints': '#4FC3D4',
+                'sea-and-islands': '#4FC3D4',
+                'adventures-and-valleys': '#D9A757',
+                'coffee-and-farms': '#D9A757',
+                'heritage-and-forts': '#D9A757'
             };
 
-            const sidebarList = document.getElementById('mapSidebarList');
-            const liveCountEl = document.getElementById('mapLiveCount');
-            const sidebarCountEl = document.getElementById('mapSidebarCount');
-            const resetBtn = document.getElementById('mapResetBtn');
+            const sidebarList = $('mapSidebarList');
+            const liveCountEl = $('mapLiveCount');
+            const sidebarCountEl = $('mapSidebarCount');
+            const sidebarCountMobileEl = $('mapSidebarCountMobile');
 
             function escapeHtml(str) {
                 const div = document.createElement('div');
@@ -1347,78 +1449,77 @@
 
             function render(filter = 'all') {
                 layer.clearLayers();
-                markerMap.clear();
                 const filtered = points.filter(p => filter === 'all' || p.category_slug === filter);
-
-                if (liveCountEl) liveCountEl.textContent = `${filtered.length} وجهة نشطة على الخريطة`;
+                if (liveCountEl) liveCountEl.textContent = `${filtered.length} وجهة نشطة`;
                 if (sidebarCountEl) sidebarCountEl.textContent = filtered.length;
+                if (sidebarCountMobileEl) sidebarCountMobileEl.textContent = filtered.length;
+                if (!sidebarList) return;
+                sidebarList.innerHTML = '';
 
-                if (sidebarList) sidebarList.innerHTML = '';
-
-                if (!filtered.length && sidebarList) {
-                    sidebarList.innerHTML = '<div class="text-xs text-sky-100/65 py-6 text-center w-full">لا توجد وجهات في هذا التصنيف حالياً</div>';
+                if (!filtered.length) {
+                    sidebarList.innerHTML = '<div class="text-base text-white/70 py-6 text-center">لا توجد وجهات في هذا التصنيف حالياً</div>';
                     return;
                 }
 
-                filtered.forEach((pt, idx) => {
-                    const dotColor = colors[pt.category_slug] || '#0891B2';
+                filtered.forEach(pt => {
+                    const dotColor = colors[pt.category_slug] || '#4FC3D4';
                     const safeTitle = escapeHtml(pt.title);
                     const safeRegion = escapeHtml(pt.region);
                     const safeTagline = escapeHtml(pt.tagline || '');
                     const safeRating = escapeHtml(String(pt.rating ?? ''));
                     const safeUrl = escapeHtml(pt.url);
+                    const safeImg = escapeHtml(pt.image || '/images/al_dharb_viewpoint.jpg');
 
                     const m = L.circleMarker([pt.lat, pt.lng], {
-                        radius: 9, fillColor: dotColor,
-                        color: '#ffffff', weight: 2.5, opacity: 1, fillOpacity: 0.95
+                        radius: 8, fillColor: dotColor, color: '#ffffff', weight: 2.5, opacity: 1, fillOpacity: 0.95
                     }).addTo(layer);
                     m.bindPopup(`
-                        <div style="direction:rtl;text-align:right;font-family:'Tajawal','Amiri',serif,sans-serif;padding:4px;max-width:210px;">
-                            <h4 style="margin:0;color:#164E63;font-weight:800;font-size:14px;">${safeTitle}</h4>
-                            <div style="color:#0891B2;font-size:11px;margin-top:2px;font-weight:700;">${safeRegion} · <i class="fa-solid fa-star"></i> ${safeRating}</div>
-                            <p style="color:#64748b;font-size:11px;margin:5px 0 7px;line-height:1.5;">${safeTagline}</p>
-                            <a href="${safeUrl}" style="color:#06B6D4;font-weight:800;font-size:11px;text-decoration:underline;">عرض التفاصيل والمسار ←</a>
-                        </div>`);
-                    markerMap.set(idx, m);
-
-                    if (sidebarList) {
-                        const btn = document.createElement('button');
-                        btn.type = 'button';
-                        btn.className = 'mg-map-item snap-start shrink-0 w-[14.5rem] lg:w-full rounded-xl p-3 text-right cursor-pointer flex items-start gap-2.5';
-                        btn.innerHTML = `
-                            <span class="w-2.5 h-2.5 rounded-full mt-1.5 ring-2 ring-white/70 shrink-0" style="background:${dotColor};"></span>
-                            <div class="min-w-0 grow">
-                                <div class="font-black text-white text-xs sm:text-[0.8rem] truncate">${safeTitle}</div>
-                                <div class="flex items-center justify-between gap-2 mt-1 text-[10px] text-sky-100/75 font-bold">
-                                    <span class="truncate">${safeRegion}</span>
-                                    <span class="shrink-0 text-amber-300"><i class="fa-solid fa-star text-[9px]"></i> ${safeRating}</span>
+                        <div style="direction:rtl;text-align:right;font-family:'Tajawal','Amiri',serif;padding:2px;min-width:200px;max-width:220px;">
+                            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+                                <img src="${safeImg}" alt="${safeTitle}" style="width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
+                                <div style="min-width:0;">
+                                    <h4 style="margin:0;color:#0A3A4A;font-weight:700;font-size:14px;line-height:1.3;">${safeTitle}</h4>
+                                    <div style="color:#0F6E7E;font-size:11px;font-weight:700;">${safeRegion}${safeRating ? ' · ★ ' + safeRating : ''}</div>
                                 </div>
-                            </div>`;
-                        btn.addEventListener('click', () => {
-                            sidebarList.querySelectorAll('.mg-map-item').forEach(el => el.classList.remove('is-selected'));
-                            btn.classList.add('is-selected');
-                            map.flyTo([pt.lat, pt.lng], 11, { duration: 0.7 });
-                            m.openPopup();
-                        });
-                        sidebarList.appendChild(btn);
-                    }
+                            </div>
+                            <p style="color:#334155;font-size:11px;margin:0 0 6px;line-height:1.5;">${safeTagline}</p>
+                            <a href="${safeUrl}" style="color:#0F6E7E;font-weight:700;font-size:11px;text-decoration:underline;">عرض التفاصيل والمسار ←</a>
+                        </div>`);
+
+                    const item = document.createElement('button');
+                    item.type = 'button';
+                    item.className = 'w-full min-h-[64px] rounded-2xl p-2.5 text-right bg-white/6 hover:bg-white/12 border border-white/10 transition-colors cursor-pointer flex items-center justify-between gap-3';
+                    item.innerHTML = `
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="${safeImg}" alt="${safeTitle}" loading="lazy" class="w-12 h-12 rounded-xl object-cover shrink-0 border border-white/15" />
+                            <div class="min-w-0">
+                                <div class="font-bold text-[#EEF6F6] text-sm sm:text-base truncate">${safeTitle}</div>
+                                <div class="text-xs sm:text-sm text-[#EEF6F6]/70 truncate">${safeRegion}</div>
+                            </div>
+                        </div>
+                        ${safeRating ? `<span class="shrink-0 font-mono text-xs sm:text-sm font-bold text-[#EEF6F6]"><i class="fa-solid fa-star text-xs text-[#D9A757]"></i> ${safeRating}</span>` : ''}`;
+                    item.addEventListener('click', () => {
+                        map.flyTo([pt.lat, pt.lng], 11, { duration: 0.6 });
+                        m.openPopup();
+                        if (window.innerWidth < 1024 && sheet) {
+                            sheet.classList.add('is-collapsed');
+                            if (sheetToggle) sheetToggle.setAttribute('aria-expanded', 'false');
+                            if (sheetChev) sheetChev.classList.add('rotate-180');
+                            mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    });
+                    sidebarList.appendChild(item);
                 });
             }
 
-            if (resetBtn) {
-                resetBtn.addEventListener('click', () => {
-                    map.flyTo(defaultCenter, defaultZoom, { duration: 0.6 });
-                    if (sidebarList) sidebarList.querySelectorAll('.mg-map-item').forEach(el => el.classList.remove('is-selected'));
-                });
+            if ($('mapResetBtn')) {
+                $('mapResetBtn').addEventListener('click', () => map.flyTo(defaultCenter, defaultZoom, { duration: 0.5 }));
             }
 
             fetch('{{ route("map.points") }}')
                 .then(r => r.json())
                 .then(res => { if (res.status === 'success' && res.data) { points = res.data; render('all'); } })
-                .catch(err => {
-                    console.error('Map points error:', err);
-                    if (liveCountEl) liveCountEl.textContent = 'تعذر تحميل النقاط حالياً';
-                });
+                .catch(() => { if (liveCountEl) liveCountEl.textContent = 'تعذر تحميل النقاط حالياً'; });
 
             const chips = document.querySelectorAll('.map-filter-btn');
             chips.forEach(chip => chip.addEventListener('click', () => {
@@ -1428,33 +1529,123 @@
             }));
         }
 
-        // ---------- C. FAQ Category Filter ----------
+        // ---------- 5. Interactive 3D 360° Rotating Cube ----------
+        const cube = $('arCube');
+        const cubeStage = $('arCubeStage');
+        const cubeAngleEl = $('arCubeAngle');
+        const cubeToggleBtn = $('arCubeToggleBtn');
+        const cubeToggleIcon = $('arCubeToggleIcon');
+        const cubeBtns = document.querySelectorAll('.cube-face-btn');
+        if (cube && cubeStage) {
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let rotX = -13;
+            let rotY = 18;
+            let autoSpin = !prefersReduced;
+            let dragging = false;
+            let hovered = false;
+            let lastX = 0;
+            let lastY = 0;
+            let snapTimer = null;
+
+            function applyCubeTransform() {
+                cube.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
+                if (cubeAngleEl) {
+                    const deg = ((Math.round(rotY) % 360) + 360) % 360;
+                    cubeAngleEl.textContent = `${deg}°`;
+                }
+            }
+
+            function syncToggleIcon() {
+                if (cubeToggleIcon) {
+                    cubeToggleIcon.className = autoSpin ? 'fa-solid fa-pause' : 'fa-solid fa-play';
+                }
+            }
+
+            function tick() {
+                if (autoSpin && !dragging && !hovered) {
+                    rotY += 0.35;
+                    applyCubeTransform();
+                }
+                requestAnimationFrame(tick);
+            }
+            applyCubeTransform();
+            syncToggleIcon();
+            requestAnimationFrame(tick);
+
+            // Pause on hover
+            cubeStage.addEventListener('pointerenter', () => { hovered = true; });
+            cubeStage.addEventListener('pointerleave', () => { hovered = false; });
+
+            // Drag / Touch 360° rotation in ALL directions
+            cubeStage.addEventListener('pointerdown', e => {
+                dragging = true;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                cube.classList.remove('is-snapping');
+                cubeStage.setPointerCapture(e.pointerId);
+            });
+            cubeStage.addEventListener('pointermove', e => {
+                if (!dragging) return;
+                const dx = e.clientX - lastX;
+                const dy = e.clientY - lastY;
+                rotY += dx * 0.55;
+                rotX -= dy * 0.45;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                applyCubeTransform();
+            });
+            const endDrag = () => { dragging = false; };
+            cubeStage.addEventListener('pointerup', endDrag);
+            cubeStage.addEventListener('pointercancel', endDrag);
+
+            // Play / Pause button
+            if (cubeToggleBtn) {
+                cubeToggleBtn.addEventListener('click', () => {
+                    autoSpin = !autoSpin;
+                    syncToggleIcon();
+                });
+            }
+
+            // Quick face jump buttons
+            cubeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetRy = parseFloat(btn.getAttribute('data-cube-ry') || '0');
+                    const targetRx = parseFloat(btn.getAttribute('data-cube-rx') || '-12');
+                    autoSpin = false;
+                    syncToggleIcon();
+                    cube.classList.add('is-snapping');
+                    rotY = targetRy;
+                    rotX = targetRx;
+                    applyCubeTransform();
+                    cubeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+                    clearTimeout(snapTimer);
+                    snapTimer = setTimeout(() => cube.classList.remove('is-snapping'), 720);
+                });
+            });
+        }
+
+        // ---------- 4. FAQ Filter ----------
         const faqTabs = document.querySelectorAll('[data-faq-filter]');
         const faqItems = document.querySelectorAll('.faq-item');
-        if (faqTabs.length && faqItems.length) {
-            faqTabs.forEach(tab => tab.addEventListener('click', () => {
-                const cat = tab.getAttribute('data-faq-filter');
-                faqTabs.forEach(t => t.classList.toggle('is-active', t === tab));
-                let openedFirst = false;
-                faqItems.forEach(item => {
-                    const match = cat === 'all' || item.getAttribute('data-faq-cat') === cat;
-                    item.style.display = match ? '' : 'none';
-                    if (match) {
-                        item.classList.add('is-in');
-                        if (!openedFirst && cat !== 'all') {
-                            item.classList.add('is-open');
-                            const trig = item.querySelector('.mg-acc-trigger');
-                            if (trig) trig.setAttribute('aria-expanded', 'true');
-                            openedFirst = true;
-                        } else if (cat !== 'all') {
-                            item.classList.remove('is-open');
-                            const trig = item.querySelector('.mg-acc-trigger');
-                            if (trig) trig.setAttribute('aria-expanded', 'false');
-                        }
+        faqTabs.forEach(tab => tab.addEventListener('click', () => {
+            const cat = tab.getAttribute('data-faq-filter');
+            faqTabs.forEach(t => t.classList.toggle('is-active', t === tab));
+            let opened = false;
+            faqItems.forEach(item => {
+                const match = cat === 'all' || item.getAttribute('data-faq-cat') === cat;
+                item.style.display = match ? '' : 'none';
+                if (match) {
+                    item.classList.add('is-in');
+                    const trig = item.querySelector('.mg-acc-trigger');
+                    if (cat !== 'all') {
+                        const openNow = !opened;
+                        item.classList.toggle('is-open', openNow);
+                        if (trig) trig.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+                        opened = true;
                     }
-                });
-            }));
-        }
+                }
+            });
+        }));
     });
 </script>
 @endpush

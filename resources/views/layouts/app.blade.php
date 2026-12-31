@@ -225,113 +225,120 @@
     </main>
 
     @unless(View::hasSection('hide_navbar') || request()->routeIs('login*'))
-    <!-- ================= FOOTER ================= -->
-    <footer class="relative bg-cover bg-center overflow-hidden text-white" style="background-image: url('/images/sunset_marine.jpg');">
-        <div class="absolute inset-0 bg-gradient-to-b from-[#164E63]/92 via-[#0e3b4d]/94 to-[#072430]/98"></div>
-        <div class="mg-orb mg-orb-cyan w-96 h-96 -top-24 right-1/4" data-speed="0.06"></div>
-        <div class="mg-orb mg-orb-sky w-96 h-96 -bottom-24 left-1/4" data-speed="0.05"></div>
+    <!-- ================= FOOTER (Scenic Island Panorama) ================= -->
+    <footer class="doc-scenic-section relative text-[var(--color-mist)] border-t border-[var(--doc-border-dark)]">
+        <img src="/images/farasan_paradise_hd.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" class="doc-scenic-bg opacity-55">
+        <div class="doc-scenic-scrim-soft"></div>
 
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+        <div class="doc-container px-4 md:px-6 lg:px-8 pt-20 lg:pt-28 pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))] lg:pb-12">
 
-            <!-- CTA strip -->
-            <div class="mg-card mg-card-glass mg-reveal mg-reveal-scale p-6 sm:p-9 mb-14 flex flex-col lg:flex-row items-center justify-between gap-6 text-center lg:text-right" data-tilt-max="3">
-                <div>
-                    <h3 class="text-xl sm:text-2xl font-black font-heading">جاهز لاكتشاف جازان من أعاليها إلى سواحلها؟</h3>
-                    <p class="mt-2 text-sm text-sky-100/80">خطّط رحلتك في ثوانٍ مع مخطط الرحلات الذكي، أو احجز مسارك المفضل الآن.</p>
-                </div>
-                <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
-                    <a href="{{ route('booking.create') }}" class="mg-btn" data-magnetic><span>ابدأ رحلتك</span><i class="fa-solid fa-arrow-left text-xs"></i></a>
-                    <a href="{{ route('map.index') }}#aiPlanner" class="mg-btn-ghost"><i class="fa-solid fa-wand-magic-sparkles"></i><span>مخطط الرحلات (AI)</span></a>
+            <!-- Centered Panoramic Finale CTA (matches mockup) -->
+            <div class="doc-reveal text-center max-w-2xl mx-auto mb-16 lg:mb-20">
+                <h3 class="text-3xl sm:text-4xl lg:text-5xl font-bold font-heading text-[var(--color-mist)] leading-tight">
+                    جاهز لاكتشاف جازان<br>من أعاليها إلى سواحلها؟
+                </h3>
+                <p class="mt-4 text-base sm:text-lg text-[var(--doc-ink-light-muted)] leading-relaxed">
+                    خطّط رحلتك في ثوانٍ مع مخطط الرحلات الذكي، أو احجز مسارك المفضل الآن.
+                </p>
+                <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+                    <a href="{{ route('booking.create') }}" class="doc-btn-gold w-full sm:w-auto">
+                        <span>ابدأ رحلتك الآن</span>
+                        <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                    </a>
+                    <a href="{{ route('map.index') }}#aiPlanner" class="doc-btn-secondary w-full sm:w-auto !border-white/30 !text-[var(--color-mist)]">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs" aria-hidden="true"></i>
+                        <span>مخطط الرحلات (AI)</span>
+                    </a>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 mb-12" data-stagger="0.1">
+            <div class="pt-12 border-t border-white/15 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 mb-12" data-stagger="0.08">
                 <!-- Brand -->
-                <div class="space-y-4 mg-reveal pb-6 md:pb-0 border-b border-white/10 md:border-b-0">
-                    <img src="/images/matal_logo_white_text.png" alt="مَطَلّ MATAL" class="h-16 sm:h-20 w-auto drop-shadow-md">
-                    <p class="text-sky-100/80 text-sm leading-relaxed">منصة رقمية لاكتشاف جازان من أعاليها إلى سواحلها. نجمع المسارات السياحية والتجارب الثقافية الأصيلة في تجربة فريدة تلهمك في كل خطوة.</p>
-                    <div class="pt-2 flex items-center gap-3 text-sky-200 text-lg">
+                <div class="space-y-4 doc-reveal pb-6 md:pb-0 border-b border-white/10 md:border-b-0">
+                    <img src="/images/matal_logo_white_text.png" alt="مَطَلّ MATAL" loading="lazy" class="h-16 sm:h-20 w-auto">
+                    <p class="text-[var(--doc-ink-light-muted)] text-base leading-[1.7]">منصة رقمية لاكتشاف جازان من أعاليها إلى سواحلها. نجمع المسارات السياحية والتجارب الثقافية الأصيلة في تجربة فريدة تلهمك في كل خطوة.</p>
+                    <div class="pt-2 flex items-center gap-3 text-[var(--color-mist)] text-lg">
                         @foreach([['https://twitter.com/matal_jazan','fa-x-twitter','X / Twitter'],['https://instagram.com/matal_jazan','fa-instagram','Instagram'],['https://tiktok.com/@matal_jazan','fa-tiktok','TikTok'],['https://youtube.com/@matal_jazan','fa-youtube','YouTube']] as $s)
-                            <a href="{{ $s[0] }}" target="_blank" rel="noopener" aria-label="{{ $s[2] }}" class="w-10 h-10 rounded-full bg-white/10 border border-white/10 hover:bg-gradient-to-br hover:from-[#06B6D4] hover:to-[#38BDF8] hover:text-white hover:-translate-y-1 hover:shadow-lg hover:shadow-cyan-500/40 flex items-center justify-center transition-all duration-300">
-                                <i class="fa-brands {{ $s[1] }}"></i>
+                            <a href="{{ $s[0] }}" target="_blank" rel="noopener" aria-label="{{ $s[2] }}" class="w-11 h-11 rounded-full bg-white/8 border border-white/15 hover:bg-[var(--color-aqua)] hover:text-[var(--color-night)] flex items-center justify-center transition-colors duration-300">
+                                <i class="fa-brands {{ $s[1] }}" aria-hidden="true"></i>
                             </a>
                         @endforeach
                     </div>
                 </div>
 
                 <!-- Routes (Collapsible on mobile) -->
-                <div class="mg-reveal border-b border-white/10 pb-4 md:border-b-0 md:pb-0 footer-acc">
-                    <button type="button" class="w-full flex items-center justify-between py-2.5 md:py-0 text-right cursor-pointer md:cursor-default footer-acc-btn group" aria-expanded="false">
-                        <h3 class="text-base font-bold text-[#38BDF8] md:mb-5 flex items-center gap-2 font-heading">
-                            <i class="fa-solid fa-route text-[#06B6D4]"></i>
+                <div class="doc-reveal border-b border-white/10 pb-4 md:border-b-0 md:pb-0 footer-acc">
+                    <button type="button" class="w-full min-h-[44px] flex items-center justify-between py-2 md:py-0 text-right cursor-pointer md:cursor-default footer-acc-btn group" aria-expanded="false">
+                        <h3 class="text-lg font-bold text-[var(--color-aqua)] md:mb-5 flex items-center gap-2 font-heading">
+                            <i class="fa-solid fa-route" aria-hidden="true"></i>
                             <span>المسارات السياحية</span>
                         </h3>
-                        <span class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs text-[#38BDF8] md:hidden transition-transform duration-300 footer-acc-icon">
-                            <i class="fa-solid fa-chevron-down"></i>
+                        <span class="w-9 h-9 rounded-full bg-white/8 border border-white/15 flex items-center justify-center text-xs text-[var(--color-aqua)] md:hidden transition-transform duration-300 footer-acc-icon">
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                         </span>
                     </button>
                     <div class="footer-acc-body hidden md:block pt-3 md:pt-0">
-                        <ul class="space-y-3 text-sm text-sky-100/85">
+                        <ul class="space-y-3 text-base text-[var(--doc-ink-light-muted)]">
                             @foreach($footRoutes as $r)
-                                <li><a href="{{ route('routes.show', $r[0]) }}" class="group hover:text-[#38BDF8] hover:-translate-x-1 transition-all duration-300 flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-[#06B6D4] group-hover:translate-x-[-3px] transition"></i> {{ $r[1] }}</a></li>
+                                <li><a href="{{ route('routes.show', $r[0]) }}" class="min-h-[44px] md:min-h-0 flex items-center gap-2 hover:text-[var(--color-aqua)] transition-colors"><i class="fa-solid fa-chevron-left text-[10px] text-[var(--color-gold)]" aria-hidden="true"></i><span>{{ $r[1] }}</span></a></li>
                             @endforeach
                         </ul>
                     </div>
                 </div>
 
                 <!-- Explore (Collapsible on mobile) -->
-                <div class="mg-reveal border-b border-white/10 pb-4 md:border-b-0 md:pb-0 footer-acc">
-                    <button type="button" class="w-full flex items-center justify-between py-2.5 md:py-0 text-right cursor-pointer md:cursor-default footer-acc-btn group" aria-expanded="false">
-                        <h3 class="text-base font-bold text-[#38BDF8] md:mb-5 flex items-center gap-2 font-heading">
-                            <i class="fa-solid fa-compass text-[#06B6D4]"></i>
+                <div class="doc-reveal border-b border-white/10 pb-4 md:border-b-0 md:pb-0 footer-acc">
+                    <button type="button" class="w-full min-h-[44px] flex items-center justify-between py-2 md:py-0 text-right cursor-pointer md:cursor-default footer-acc-btn group" aria-expanded="false">
+                        <h3 class="text-lg font-bold text-[var(--color-aqua)] md:mb-5 flex items-center gap-2 font-heading">
+                            <i class="fa-solid fa-compass" aria-hidden="true"></i>
                             <span>استكشف جازان</span>
                         </h3>
-                        <span class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs text-[#38BDF8] md:hidden transition-transform duration-300 footer-acc-icon">
-                            <i class="fa-solid fa-chevron-down"></i>
+                        <span class="w-9 h-9 rounded-full bg-white/8 border border-white/15 flex items-center justify-center text-xs text-[var(--color-aqua)] md:hidden transition-transform duration-300 footer-acc-icon">
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                         </span>
                     </button>
                     <div class="footer-acc-body hidden md:block pt-3 md:pt-0">
-                        <ul class="space-y-3 text-sm text-sky-100/85">
+                        <ul class="space-y-3 text-base text-[var(--doc-ink-light-muted)]">
                             @foreach($footLinks as $l)
-                                <li><a href="{{ $l[0] }}" class="group hover:text-[#38BDF8] hover:-translate-x-1 transition-all duration-300 flex items-center gap-2"><i class="fa-solid fa-chevron-left text-[10px] text-[#06B6D4]"></i> {{ $l[1] }}</a></li>
+                                <li><a href="{{ $l[0] }}" class="min-h-[44px] md:min-h-0 flex items-center gap-2 hover:text-[var(--color-aqua)] transition-colors"><i class="fa-solid fa-chevron-left text-[10px] text-[var(--color-gold)]" aria-hidden="true"></i><span>{{ $l[1] }}</span></a></li>
                             @endforeach
                         </ul>
                     </div>
                 </div>
 
                 <!-- App (Collapsible on mobile) -->
-                <div class="mg-reveal border-b border-white/10 pb-4 md:border-b-0 md:pb-0 footer-acc">
-                    <button type="button" class="w-full flex items-center justify-between py-2.5 md:py-0 text-right cursor-pointer md:cursor-default footer-acc-btn group" aria-expanded="false">
-                        <h3 class="text-base font-bold text-[#38BDF8] md:mb-5 flex items-center gap-2 font-heading">
-                            <i class="fa-solid fa-mobile-screen text-[#06B6D4]"></i>
+                <div class="doc-reveal border-b border-white/10 pb-4 md:border-b-0 md:pb-0 footer-acc">
+                    <button type="button" class="w-full min-h-[44px] flex items-center justify-between py-2 md:py-0 text-right cursor-pointer md:cursor-default footer-acc-btn group" aria-expanded="false">
+                        <h3 class="text-lg font-bold text-[var(--color-aqua)] md:mb-5 flex items-center gap-2 font-heading">
+                            <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
                             <span>تطبيق الجوال</span>
                         </h3>
-                        <span class="w-8 h-8 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-xs text-[#38BDF8] md:hidden transition-transform duration-300 footer-acc-icon">
-                            <i class="fa-solid fa-chevron-down"></i>
+                        <span class="w-9 h-9 rounded-full bg-white/8 border border-white/15 flex items-center justify-center text-xs text-[var(--color-aqua)] md:hidden transition-transform duration-300 footer-acc-icon">
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                         </span>
                     </button>
                     <div class="footer-acc-body hidden md:block pt-3 md:pt-0">
-                        <p class="text-sky-100/80 text-sm leading-relaxed mb-4">حمّل تطبيق مَطَلّ واستمتع بالإرشاد الصوتي ثلاثي الأبعاد والواقع المعزز في كل مسار.</p>
+                        <p class="text-[var(--doc-ink-light-muted)] text-base leading-[1.7] mb-4">حمّل تطبيق مَطَلّ واستمتع بالإرشاد الصوتي ثلاثي الأبعاد والواقع المعزز في كل مسار.</p>
                         <div class="flex flex-col gap-3">
-                            <a href="#" class="group flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 hover:border-[#38BDF8]/60 hover:-translate-y-1 transition-all duration-300">
-                                <i class="fa-brands fa-apple text-2xl group-hover:scale-110 transition text-sky-200"></i>
-                                <div class="text-right"><div class="text-[10px] text-sky-200/70">تحميل من</div><div class="text-xs font-bold text-white">App Store</div></div>
+                            <a href="#" class="min-h-[52px] flex items-center gap-3 px-4 py-3 rounded-[24px] bg-white/8 hover:bg-white/14 border border-white/15 transition-colors">
+                                <i class="fa-brands fa-apple text-2xl text-[var(--color-mist)]" aria-hidden="true"></i>
+                                <div class="text-right"><div class="text-xs text-[var(--doc-ink-light-muted)]">تحميل من</div><div class="text-sm font-bold text-[var(--color-mist)]">App Store</div></div>
                             </a>
-                            <a href="#" class="group flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 hover:border-[#38BDF8]/60 hover:-translate-y-1 transition-all duration-300">
-                                <i class="fa-brands fa-google-play text-xl group-hover:scale-110 transition text-sky-200"></i>
-                                <div class="text-right"><div class="text-[10px] text-sky-200/70">متاح على</div><div class="text-xs font-bold text-white">Google Play</div></div>
+                            <a href="#" class="min-h-[52px] flex items-center gap-3 px-4 py-3 rounded-[24px] bg-white/8 hover:bg-white/14 border border-white/15 transition-colors">
+                                <i class="fa-brands fa-google-play text-xl text-[var(--color-mist)]" aria-hidden="true"></i>
+                                <div class="text-right"><div class="text-xs text-[var(--doc-ink-light-muted)]">متاح على</div><div class="text-sm font-bold text-[var(--color-mist)]">Google Play</div></div>
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-sky-200/70 gap-4">
-                <p>جميع الحقوق محفوظة © {{ date('Y') }} لمنصة <span class="text-[#38BDF8] font-bold">مَطَلّ (MATAL)</span> · المملكة العربية السعودية</p>
+            <div class="pt-8 border-t border-white/12 flex flex-col sm:flex-row items-center justify-between text-sm text-[var(--doc-ink-light-muted)] gap-4">
+                <p>جميع الحقوق محفوظة © {{ date('Y') }} لمنصة <span class="text-[var(--color-aqua)] font-bold">مَطَلّ (MATAL)</span> · المملكة العربية السعودية</p>
                 <div class="flex items-center gap-6">
                     <span class="hidden md:inline">اكتشف جازان بطريقتك... كل رحلة استثنائية مع مَطَلّ</span>
-                    <a href="{{ route('about') }}" class="hover:text-[#38BDF8] transition">الشروط والأحكام</a>
-                    <a href="{{ route('about') }}" class="hover:text-[#38BDF8] transition">سياسة الخصوصية</a>
+                    <a href="{{ route('about') }}" class="min-h-[44px] inline-flex items-center hover:text-[var(--color-aqua)] transition-colors">الشروط والأحكام</a>
+                    <a href="{{ route('about') }}" class="min-h-[44px] inline-flex items-center hover:text-[var(--color-aqua)] transition-colors">سياسة الخصوصية</a>
                 </div>
             </div>
         </div>

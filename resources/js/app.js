@@ -1,4 +1,6 @@
 // MATAL Application Core Interactive Scripts
+import { animate, inView, scroll, stagger } from 'motion';
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Interactive Hero Image Slider
@@ -234,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
         const progress = docHeight > 0 ? scrollTop / docHeight : 0;
         
-        if (progressBar) {
+        if (progressBar && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             progressBar.style.transform = `scaleX(${progress})`;
         }
 
@@ -323,8 +325,8 @@ document.addEventListener('DOMContentLoaded', () => {
         Array.from(parent.children).forEach((child, i) => child.style.setProperty('--d', `${(i * step).toFixed(2)}s`));
     });
 
-    // 2. Scroll reveal
-    const revealEls = document.querySelectorAll('.mg-reveal');
+    // 2. Scroll reveal (mg-reveal & doc-reveal) with safe fallback so content never stays hidden
+    const revealEls = document.querySelectorAll('.mg-reveal, .doc-reveal');
     if ('IntersectionObserver' in window && !reduce) {
         const io = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
@@ -333,8 +335,23 @@ document.addEventListener('DOMContentLoaded', () => {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
         revealEls.forEach(el => io.observe(el));
+
+        // Safety fallback: force-reveal any element above or near viewport if IO misses it
+        setTimeout(() => {
+            revealEls.forEach(el => {
+                if (!el.classList.contains('is-in')) {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 1.15) {
+                        el.classList.add('is-in');
+                    }
+                }
+            });
+        }, 900);
+        setTimeout(() => {
+            revealEls.forEach(el => el.classList.add('is-in'));
+        }, 2600);
     } else {
         revealEls.forEach(el => el.classList.add('is-in'));
     }
@@ -445,4 +462,66 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }));
     });
+
+    // 9. Global Motion Library Choreography (runs on ALL pages via Vite)
+    if (!reduce && typeof animate === 'function') {
+        // 9a. Smooth scroll-linked reading progress bar
+        const progressEl = document.getElementById('scrollProgressBar');
+        if (progressEl && typeof scroll === 'function') {
+            scroll(animate(progressEl, { scaleX: [0, 1] }, { ease: 'linear' }));
+        }
+
+        // 9b. Subtle desktop-only scroll parallax on scenic landscape backdrops
+        if (window.innerWidth >= 1024 && typeof scroll === 'function') {
+            document.querySelectorAll('.doc-scenic-bg').forEach(bg => {
+                const section = bg.closest('.doc-scenic-section');
+                if (!section) return;
+                scroll(
+                    animate(bg, { transform: ['translate3d(0, -4%, 0) scale(1.06)', 'translate3d(0, 4%, 0) scale(1.06)'] }, { ease: 'linear' }),
+                    { target: section, offset: ['start end', 'end start'] }
+                );
+            });
+        }
+
+        // 9c. Staggered Motion entrance for icon-led cards & inner-page grids
+        if (typeof inView === 'function') {
+            document.querySelectorAll('[data-stagger]').forEach(group => {
+                const items = Array.from(group.children).filter(el => el.matches('.doc-card, .doc-card-glass, .mg-card, .doc-reveal'));
+                if (!items.length) return;
+                inView(group, () => {
+                    items.forEach(el => el.classList.add('is-in'));
+                    animate(
+                        items,
+                        { opacity: [0.01, 1], transform: ['translate3d(0, 18px, 0)', 'translate3d(0, 0, 0)'] },
+                        { delay: stagger(0.06), duration: 0.55, easing: [0.22, 1, 0.36, 1] }
+                    );
+                }, { amount: 0.12 });
+            });
+
+            // 9d. Subtle spring arrival for AR phone mockup across home/inner showcases
+            const arPhone = document.querySelector('.doc-phone-frame');
+            if (arPhone) {
+                inView(arPhone, () => {
+                    animate(
+                        arPhone,
+                        { opacity: [0, 1], transform: ['translate3d(0, 24px, 0) scale(0.96)', 'translate3d(0, 0, 0) scale(1)'] },
+                        { duration: 0.7, easing: [0.22, 1, 0.36, 1] }
+                    );
+                }, { amount: 0.25 });
+            }
+        }
+
+        // 9e. Calm tactile press feedback on primary CTAs & jewel icons (desktop & touch)
+        document.querySelectorAll('.doc-btn-gold, .doc-btn-primary, .mg-btn').forEach(btn => {
+            btn.addEventListener('pointerdown', () => {
+                animate(btn, { transform: 'scale(0.97)' }, { duration: 0.12 });
+            }, { passive: true });
+            btn.addEventListener('pointerup', () => {
+                animate(btn, { transform: 'scale(1)' }, { duration: 0.25, easing: [0.22, 1, 0.36, 1] });
+            }, { passive: true });
+            btn.addEventListener('pointerleave', () => {
+                animate(btn, { transform: 'scale(1)' }, { duration: 0.2 });
+            }, { passive: true });
+        });
+    }
 });

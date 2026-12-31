@@ -19,26 +19,52 @@
 
 @layer base {
   :root {
-    --brand-primary-sky: #38BDF8;
-    --brand-light-sky: #E0F2FE;
-    --brand-ocean-turquoise: #06B6D4;
-    --brand-soft-aqua: #CCFBF1;
-    --brand-deep-ocean: #164E63;
+    /* Core Travel-Documentary Palette (Single Source of Truth) */
+    --color-night: #06202B;
+    --color-deep: #0A3A4A;
+    --color-teal: #0F6E7E;
+    --color-aqua: #4FC3D4;
+    --color-mist: #EEF6F6;
+    --color-sand: #F7F1E6;
+    --color-gold: #D9A757;
+
+    /* Derived Semantic Tokens */
+    --doc-ink-dark: var(--color-night);
+    --doc-ink-muted: color-mix(in srgb, var(--color-deep) 78%, transparent);
+    --doc-ink-light: var(--color-mist);
+    --doc-ink-light-muted: color-mix(in srgb, var(--color-mist) 78%, transparent);
+    --doc-bg-dark: linear-gradient(160deg, var(--color-night) 0%, var(--color-deep) 55%, var(--color-teal) 100%);
+    --doc-bg-light: linear-gradient(180deg, var(--color-sand) 0%, var(--color-mist) 100%);
+    --doc-bg-light-alt: linear-gradient(180deg, var(--color-mist) 0%, var(--color-sand) 100%);
+    --doc-overlay-scrim: linear-gradient(180deg, color-mix(in srgb, var(--color-night) 12%, transparent) 0%, color-mix(in srgb, var(--color-night) 45%, transparent) 48%, color-mix(in srgb, var(--color-night) 94%, transparent) 100%);
+    --doc-border-light: color-mix(in srgb, var(--color-teal) 16%, transparent);
+    --doc-border-dark: color-mix(in srgb, var(--color-aqua) 22%, transparent);
+    --doc-shadow-card: 0 18px 40px -24px color-mix(in srgb, var(--color-night) 28%, transparent);
+    --doc-shadow-card-dark: 0 24px 56px -22px color-mix(in srgb, var(--color-night) 72%, transparent);
+    --doc-radius-card: 24px;
+    --doc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Legacy Aliases (for navbar, hero & inner pages) */
+    --brand-primary-sky: var(--color-aqua);
+    --brand-light-sky: var(--color-mist);
+    --brand-ocean-turquoise: var(--color-teal);
+    --brand-soft-aqua: var(--color-mist);
+    --brand-deep-ocean: var(--color-deep);
     --brand-white: #FFFFFF;
-    --brand-warm-sand: #F5F0E6;
-    --brand-light-bg: #F8FCFD;
-    --brand-main-text: #183746;
-    --brand-accent-gold: #F59E0B;
-    --brand-accent-amber: #D97706;
+    --brand-warm-sand: var(--color-sand);
+    --brand-light-bg: var(--color-mist);
+    --brand-main-text: var(--color-night);
+    --brand-accent-gold: var(--color-gold);
+    --brand-accent-amber: var(--color-gold);
 
     /* Editorial Story Palette */
-    --brand-navy: #071E2F;
-    --brand-teal: #0E7C86;
-    --brand-turquoise: #2EC4C9;
+    --brand-navy: var(--color-night);
+    --brand-teal: var(--color-teal);
+    --brand-turquoise: var(--color-aqua);
     --brand-coral: #FF7A59;
-    --brand-gold: #F2B84B;
+    --brand-gold: var(--color-gold);
     --brand-emerald: #1F8A5B;
-    --brand-sand-cream: #FFF6E8;
+    --brand-sand-cream: var(--color-sand);
   }
 
   html {
@@ -2129,6 +2155,788 @@
       scroll-snap-align: center;
       flex-shrink: 0;
     }
+  }
+
+  /* ---------- Travel Documentary Design System (Below-Hero Homepage + Footer) ---------- */
+  .doc-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 64px;
+    padding-inline: 16px;
+    letter-spacing: 0;
+    line-height: 1.7;
+  }
+  @media (min-width: 768px) {
+    .doc-section {
+      padding-inline: 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .doc-section {
+      padding-block: 112px;
+      padding-inline: 32px;
+    }
+  }
+
+  .doc-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin-inline: auto;
+    width: 100%;
+  }
+
+  /* Seamless Dark / Light surfaces with soft edge blending (no hard cuts) */
+  .doc-surface-dark {
+    background:
+      radial-gradient(ellipse 65% 55% at 80% 10%, color-mix(in srgb, var(--color-aqua) 18%, transparent) 0%, transparent 65%),
+      radial-gradient(ellipse 50% 45% at 15% 90%, color-mix(in srgb, var(--color-aqua) 12%, transparent) 0%, transparent 65%),
+      var(--doc-bg-dark);
+    color: var(--color-mist);
+  }
+  .doc-surface-light {
+    background: var(--doc-bg-light);
+    color: var(--color-night);
+  }
+  .doc-surface-light-alt {
+    background: var(--doc-bg-light-alt);
+    color: var(--color-night);
+  }
+
+  /* Soft transition feather between contrasting bands */
+  .doc-blend-top-light::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 96px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-mist) 90%, transparent) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .doc-blend-top-sand::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    height: 88px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-sand) 92%, transparent) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .doc-blend-bottom-dark::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: 0;
+    height: 88px;
+    background: linear-gradient(0deg, color-mix(in srgb, var(--color-night) 65%, transparent) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Shared Arabic Typography Scale (letter-spacing: 0 always) */
+  .doc-heading {
+    font-family: 'Amiri', serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 3.8vw, 3.5rem);
+    line-height: 1.24;
+    letter-spacing: 0;
+    color: var(--color-deep);
+  }
+  .doc-surface-dark .doc-heading,
+  .doc-scenic-section .doc-heading {
+    color: var(--color-mist);
+  }
+  .doc-subtitle {
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    line-height: 1.7;
+    letter-spacing: 0;
+    color: var(--doc-ink-muted);
+    max-width: 46rem;
+  }
+  .doc-surface-dark .doc-subtitle,
+  .doc-scenic-section .doc-subtitle {
+    color: var(--doc-ink-light-muted);
+  }
+  .doc-body {
+    font-size: 1rem;
+    line-height: 1.75;
+    letter-spacing: 0;
+  }
+
+  /* Shared Section Header Badge (never clipped) */
+  .doc-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding-block: 8px;
+    padding-inline: 16px;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--color-deep);
+    background: color-mix(in srgb, var(--color-mist) 85%, white);
+    border: 1px solid var(--doc-border-light);
+    white-space: normal;
+  }
+  .doc-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--color-gold);
+    flex-shrink: 0;
+  }
+  .doc-badge i {
+    color: var(--color-teal);
+  }
+  .doc-surface-dark .doc-badge,
+  .doc-scenic-section .doc-badge {
+    color: var(--color-mist);
+    background: color-mix(in srgb, var(--color-aqua) 12%, var(--color-night));
+    border-color: var(--doc-border-dark);
+  }
+  .doc-surface-dark .doc-badge i,
+  .doc-scenic-section .doc-badge i {
+    color: var(--color-aqua);
+  }
+
+  /* Consistent Buttons (>=44px touch targets, logical properties) */
+  .doc-btn-primary,
+  .doc-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-block: 12px;
+    padding-inline: 24px;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 280ms var(--doc-ease), opacity 280ms ease;
+  }
+  .doc-btn-primary {
+    background: var(--color-aqua);
+    color: var(--color-night);
+    box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--color-aqua) 60%, transparent);
+  }
+  .doc-btn-primary:hover {
+    transform: translateY(-2px);
+    opacity: 0.94;
+  }
+  .doc-btn-primary:active {
+    transform: translateY(0) scale(0.98);
+  }
+  .doc-btn-secondary {
+    background: transparent;
+    color: var(--color-deep);
+    border: 1.5px solid color-mix(in srgb, var(--color-deep) 28%, transparent);
+  }
+  .doc-btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-teal);
+    color: var(--color-teal);
+  }
+  .doc-surface-dark .doc-btn-secondary {
+    color: var(--color-mist);
+    border-color: color-mix(in srgb, var(--color-mist) 34%, transparent);
+  }
+  .doc-surface-dark .doc-btn-secondary:hover {
+    border-color: var(--color-aqua);
+    color: var(--color-aqua);
+  }
+
+  /* Consistent 24px Cards (WebView-friendly subtle blur only) */
+  .doc-card {
+    border-radius: var(--doc-radius-card);
+    background: #FFFFFF;
+    border: 1px solid var(--doc-border-light);
+    box-shadow: var(--doc-shadow-card);
+    transition: transform 420ms var(--doc-ease), opacity 420ms ease;
+  }
+  .doc-card-glass {
+    border-radius: var(--doc-radius-card);
+    background: color-mix(in srgb, var(--color-night) 68%, transparent);
+    border: 1px solid var(--doc-border-dark);
+    box-shadow: var(--doc-shadow-card-dark);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Image Scrim + Slow Hover Zoom */
+  .doc-media {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--color-night);
+  }
+  .doc-media > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms var(--doc-ease);
+  }
+  .doc-media:hover > img,
+  .group:hover .doc-media > img {
+    transform: scale(1.05);
+  }
+  .doc-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--doc-overlay-scrim);
+    pointer-events: none;
+  }
+
+  /* Transform + Opacity ONLY Scroll Reveal (never stuck hidden) */
+  .js .doc-reveal {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 580ms var(--doc-ease) var(--doc-delay, var(--d, 0ms)), transform 580ms var(--doc-ease) var(--doc-delay, var(--d, 0ms));
+  }
+  .js .doc-reveal.is-in {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Section 1: Expanding Documentary Panels (Desktop) */
+  @media (min-width: 1024px) {
+    .doc-cat-gallery {
+      display: flex;
+      gap: 16px;
+      height: 520px;
+    }
+    .doc-cat-panel {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 84px;
+      border-radius: var(--doc-radius-card);
+      overflow: hidden;
+      cursor: pointer;
+      transition: flex-grow 600ms var(--doc-ease), opacity 400ms ease;
+    }
+    .doc-cat-panel.is-active {
+      flex-grow: 3.4;
+    }
+    .doc-cat-panel .doc-cat-expanded {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 420ms ease 120ms, transform 480ms var(--doc-ease) 120ms;
+      pointer-events: none;
+    }
+    .doc-cat-panel.is-active .doc-cat-expanded {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      pointer-events: auto;
+    }
+    .doc-cat-panel .doc-cat-collapsed {
+      opacity: 1;
+      transition: opacity 250ms ease;
+    }
+    .doc-cat-panel.is-active .doc-cat-collapsed {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .doc-cat-panel .doc-cat-icon {
+      top: 16px;
+      right: 16px;
+      left: auto;
+      transform: none;
+    }
+  }
+
+  /* Section 2: Connected 01-05 Journey Line */
+  .doc-step-node {
+    background: var(--color-deep);
+    color: var(--color-mist);
+    border: 2px solid color-mix(in srgb, var(--color-teal) 35%, transparent);
+    transition: transform 350ms var(--doc-ease), background 300ms ease;
+  }
+  .group:hover .doc-step-node {
+    transform: translateY(-2px);
+    background: var(--color-teal);
+  }
+
+  /* Section 4: 7-Stop Storyboard Chips */
+  .doc-stop-chip {
+    min-height: 44px;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--color-mist) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-mist) 16%, transparent);
+    color: var(--doc-ink-light-muted);
+    transition: transform 280ms var(--doc-ease), opacity 280ms ease;
+  }
+  .doc-stop-chip.is-active {
+    background: var(--color-aqua);
+    border-color: var(--color-aqua);
+    color: var(--color-night);
+  }
+  .doc-stop-chip.is-passed:not(.is-active) {
+    border-color: color-mix(in srgb, var(--color-aqua) 55%, transparent);
+    color: var(--color-mist);
+  }
+
+  /* Section 5: Map Filter Chips & Mobile Bottom Sheet */
+  .doc-filter-chip {
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 9999px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-deep);
+    background: #FFFFFF;
+    border: 1px solid var(--doc-border-light);
+    transition: transform 240ms var(--doc-ease), opacity 240ms ease;
+  }
+  .doc-filter-chip.is-active {
+    background: var(--color-deep);
+    color: var(--color-mist);
+    border-color: var(--color-deep);
+  }
+  .doc-map-sheet {
+    transition: transform 360ms var(--doc-ease), opacity 300ms ease;
+  }
+  .doc-map-sheet.is-collapsed .doc-map-sheet-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+  }
+  .doc-map-sheet .doc-map-sheet-body {
+    max-height: 360px;
+    opacity: 1;
+    overflow-y: auto;
+    transition: opacity 280ms ease;
+  }
+
+  /* Section 7: FAQ Tabs & Smooth Accordion */
+  .doc-faq-item {
+    border-radius: var(--doc-radius-card);
+    background: #FFFFFF;
+    border: 1px solid var(--doc-border-light);
+    box-shadow: var(--doc-shadow-card);
+  }
+  .doc-faq-item.is-open {
+    border-color: var(--color-teal);
+  }
+  .doc-faq-item .mg-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 360ms var(--doc-ease), opacity 280ms ease;
+  }
+  .doc-faq-item.is-open .mg-acc-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .doc-faq-item .mg-acc-chev {
+    transition: transform 320ms var(--doc-ease);
+  }
+  .doc-faq-item.is-open .mg-acc-chev {
+    transform: rotate(180deg);
+    background: var(--color-deep);
+    color: var(--color-mist);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .doc-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+    .doc-media > img,
+    .doc-cat-panel,
+    .doc-btn-primary,
+    .doc-btn-secondary,
+    .doc-card,
+    .doc-stop-chip,
+    .doc-faq-item .mg-acc-body,
+    .doc-faq-item .mg-acc-chev {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+
+  /* ---------- Mockup-Matched Editorial Polish (Warm Sand, Gold CTAs, Scenic Dark Bands) ---------- */
+  .doc-surface-sand {
+    background: linear-gradient(180deg, var(--color-sand) 0%, #F4ECE0 55%, var(--color-mist) 100%);
+    color: var(--color-night);
+  }
+  .doc-surface-sand-pure {
+    background: linear-gradient(180deg, var(--color-mist) 0%, var(--color-sand) 24%, var(--color-sand) 100%);
+    color: var(--color-night);
+  }
+  .doc-scenic-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--color-night);
+    color: var(--color-mist);
+  }
+  .doc-scenic-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .doc-scenic-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--color-night) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-deep) 84%, transparent) 55%,
+      color-mix(in srgb, var(--color-night) 94%, transparent) 100%
+    );
+  }
+  .doc-scenic-scrim-soft {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-night) 82%, transparent) 0%,
+      color-mix(in srgb, var(--color-deep) 68%, transparent) 50%,
+      color-mix(in srgb, var(--color-night) 92%, transparent) 100%
+    );
+  }
+
+  /* Signature Warm Gold Focal CTA Button (matches mockup) */
+  .doc-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding-block: 12px;
+    padding-inline: 28px;
+    border-radius: 9999px;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0;
+    white-space: nowrap;
+    cursor: pointer;
+    color: var(--color-night);
+    background: linear-gradient(135deg, #EBC67B 0%, var(--color-gold) 55%, #C7923E 100%);
+    box-shadow: 0 12px 30px -10px color-mix(in srgb, var(--color-gold) 58%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transition: transform 280ms var(--doc-ease), opacity 280ms ease;
+  }
+  .doc-btn-gold:hover {
+    transform: translateY(-2px);
+    opacity: 0.95;
+  }
+  .doc-btn-gold:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Hero-Overlapping Unified Dark Stats Capsule */
+  .doc-stat-dock {
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--color-night) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-aqua) 24%, transparent);
+    box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--color-night) 70%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  /* Dark Featured Open FAQ Card (matches mockup — base colors in component layer so .is-open wins cleanly) */
+  .doc-faq-item .doc-faq-q {
+    color: var(--color-deep);
+  }
+  .doc-faq-item .doc-faq-tag {
+    color: var(--color-teal);
+  }
+  .doc-faq-item .doc-faq-icon {
+    background: var(--color-mist);
+    color: var(--color-teal);
+  }
+  .doc-faq-item .doc-faq-a {
+    color: var(--doc-ink-muted);
+    border-color: var(--doc-border-light);
+  }
+  .doc-faq-item.is-open {
+    background: linear-gradient(145deg, var(--color-night) 0%, var(--color-deep) 100%);
+    border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
+    box-shadow: var(--doc-shadow-card-dark);
+  }
+  .doc-faq-item.is-open .doc-faq-q {
+    color: var(--color-mist);
+  }
+  .doc-faq-item.is-open .doc-faq-tag {
+    color: var(--color-gold);
+  }
+  .doc-faq-item.is-open .doc-faq-icon {
+    background: color-mix(in srgb, var(--color-gold) 18%, transparent);
+    color: var(--color-gold);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+  }
+  .doc-faq-item.is-open .doc-faq-a {
+    color: var(--doc-ink-light-muted);
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+  .doc-faq-item.is-open .mg-acc-chev {
+    background: var(--color-gold);
+    color: var(--color-night);
+  }
+
+  /* Journey Active Gold Stop Node (matches mockup) */
+  .doc-stop-node.is-active .doc-stop-circle {
+    background: var(--color-gold);
+    color: var(--color-night);
+    border-color: #F6DFAD;
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-gold) 24%, transparent);
+    transform: scale(1.08);
+  }
+  .doc-stop-node.is-passed:not(.is-active) .doc-stop-circle {
+    background: var(--color-teal);
+    color: var(--color-mist);
+    border-color: var(--color-aqua);
+  }
+  .doc-stop-node.is-active .doc-stop-label {
+    color: #F6DFAD;
+  }
+
+  /* Realistic AR Smartphone Frame (Dynamic Island Bezel) */
+  .doc-phone-frame {
+    position: relative;
+    width: 268px;
+    height: 520px;
+    border-radius: 42px;
+    padding: 10px;
+    background: linear-gradient(160deg, #1E293B 0%, #06202B 55%, #0F172A 100%);
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 34px 80px -20px color-mix(in srgb, var(--color-night) 65%, transparent), 0 0 0 1px rgba(0, 0, 0, 0.65);
+  }
+  @media (min-width: 640px) {
+    .doc-phone-frame {
+      width: 292px;
+      height: 560px;
+    }
+  }
+  .doc-phone-frame-sm {
+    position: relative;
+    width: 240px;
+    height: 440px;
+    border-radius: 36px;
+    padding: 9px;
+    background: linear-gradient(160deg, #1E293B 0%, #06202B 55%, #0F172A 100%);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 28px 64px -18px color-mix(in srgb, var(--color-night) 60%, transparent), 0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+  @media (min-width: 640px) {
+    .doc-phone-frame-sm {
+      width: 232px;
+      height: 460px;
+    }
+  }
+  .doc-phone-frame-sm .doc-phone-screen {
+    border-radius: 28px;
+  }
+  .doc-phone-frame-sm .doc-phone-island {
+    top: 10px;
+    width: 74px;
+    height: 20px;
+  }
+  .doc-phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    background: var(--color-night);
+  }
+  .doc-phone-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92px;
+    height: 24px;
+    border-radius: 9999px;
+    background: #020617;
+    z-index: 20;
+  }
+
+  /* ---------- Global Realistic Cinematic 3D Jewel Icons ---------- */
+  .doc-icon-jewel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--color-aqua);
+    background:
+      radial-gradient(110% 100% at 28% 20%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 56%),
+      linear-gradient(145deg, var(--color-teal) 0%, var(--color-deep) 58%, var(--color-night) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-aqua) 42%, transparent);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+      inset 0 -3px 6px rgba(2, 10, 15, 0.55),
+      0 10px 24px -8px color-mix(in srgb, var(--color-night) 55%, transparent),
+      0 4px 12px -4px color-mix(in srgb, var(--color-teal) 45%, transparent);
+    transition: transform 320ms var(--doc-ease), box-shadow 320ms var(--doc-ease);
+  }
+  .doc-icon-jewel::before {
+    content: '';
+    position: absolute;
+    inset: 2px 2px auto 2px;
+    height: 44%;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+  .doc-icon-jewel > i {
+    position: relative;
+    z-index: 2;
+    color: #ECF8FA;
+    filter: drop-shadow(0 2px 3px rgba(2, 10, 15, 0.65));
+  }
+  .group:hover .doc-icon-jewel {
+    transform: translateY(-2px) scale(1.06);
+  }
+
+  .doc-icon-jewel-gold {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--color-night);
+    background:
+      radial-gradient(110% 100% at 28% 20%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0) 56%),
+      linear-gradient(145deg, #F0CE86 0%, var(--color-gold) 55%, #B8802F 100%);
+    border: 1px solid rgba(255, 245, 214, 0.7);
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.75),
+      inset 0 -3px 5px rgba(102, 62, 12, 0.45),
+      0 10px 22px -6px color-mix(in srgb, var(--color-gold) 55%, transparent);
+  }
+  .doc-icon-jewel-gold > i {
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 1px 1px rgba(255, 255, 255, 0.45));
+  }
+
+  /* Elevate ALL circular icon badges globally across the app with realistic specular depth */
+  footer .rounded-full > i:not(.fa-star),
+  #valuesSection .rounded-full > i,
+  #partnersSection .rounded-full > i,
+  #impactSection .rounded-full > i,
+  #smartMapSection .rounded-full > i,
+  .doc-stat-dock .rounded-full > i,
+  .doc-faq-icon > i,
+  .mg-icon-tile > i {
+    filter: drop-shadow(0 1.5px 2.5px rgba(3, 15, 22, 0.45));
+  }
+  #valuesSection li > .rounded-full,
+  #partnersSection .doc-card > .rounded-full,
+  #impactSection article .rounded-full,
+  .doc-stat-dock .rounded-full,
+  .doc-card > .rounded-full:has(> i),
+  .doc-faq-item:not(.is-open) .doc-faq-icon {
+    position: relative;
+    box-shadow:
+      inset 0 1.5px 2px rgba(255, 255, 255, 0.42),
+      inset 0 -2px 5px rgba(6, 32, 43, 0.3),
+      0 8px 18px -8px rgba(6, 32, 43, 0.45);
+    background-image:
+      radial-gradient(110% 90% at 30% 18%, rgba(255, 255, 255, 0.28) 0%, transparent 56%);
+  }
+
+  /* ---------- Interactive 3D 360° Rotating Cube Showcase (#arSection) ---------- */
+  .doc-cube-stage {
+    --cube-size: 224px;
+    --cube-half: 112px;
+    position: relative;
+    width: 100%;
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1150px;
+    perspective-origin: 50% 48%;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .doc-cube-stage:active {
+    cursor: grabbing;
+  }
+  @media (min-width: 640px) {
+    .doc-cube-stage {
+      --cube-size: 296px;
+      --cube-half: 148px;
+      min-height: 440px;
+    }
+  }
+
+  .doc-cube-shadow {
+    position: absolute;
+    bottom: 24px;
+    width: calc(var(--cube-size) * 0.92);
+    height: 34px;
+    border-radius: 9999px;
+    background: radial-gradient(ellipse at center, color-mix(in srgb, var(--color-night) 36%, transparent) 0%, transparent 72%);
+    filter: blur(8px);
+    pointer-events: none;
+  }
+
+  .doc-cube {
+    position: relative;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    transform-style: preserve-3d;
+    transform: rotateX(-13deg) rotateY(22deg);
+    will-change: transform;
+  }
+  .doc-cube.is-snapping {
+    transition: transform 700ms var(--doc-ease);
+  }
+
+  .doc-cube-face {
+    position: absolute;
+    inset: 0;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    border-radius: 18px;
+    overflow: hidden;
+    backface-visibility: visible;
+    background: var(--color-night);
+    border: 2px solid color-mix(in srgb, var(--color-aqua) 48%, rgba(255, 255, 255, 0.55));
+    box-shadow:
+      inset 0 0 28px color-mix(in srgb, var(--color-night) 55%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .doc-cube-face > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .doc-cube-face-front  { transform: rotateY(0deg) translateZ(var(--cube-half)); }
+  .doc-cube-face-right  { transform: rotateY(90deg) translateZ(var(--cube-half)); }
+  .doc-cube-face-back   { transform: rotateY(180deg) translateZ(var(--cube-half)); }
+  .doc-cube-face-left   { transform: rotateY(-90deg) translateZ(var(--cube-half)); }
+  .doc-cube-face-top    { transform: rotateX(90deg) translateZ(var(--cube-half)); }
+  .doc-cube-face-bottom { transform: rotateX(-90deg) translateZ(var(--cube-half)); }
+
+  /* Dark teal-ocean styled OpenStreetMap (zero API key, zero watermark) */
+  .doc-dark-map .leaflet-container {
+    background: var(--color-night);
+  }
+  .doc-dark-map .leaflet-tile-pane {
+    filter: invert(96%) hue-rotate(175deg) brightness(0.86) contrast(1.05) sepia(0.22) saturate(1.4);
   }
 
   @media (prefers-reduced-motion: reduce) {
